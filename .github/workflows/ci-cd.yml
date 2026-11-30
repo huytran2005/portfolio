@@ -1,0 +1,97 @@
+name: CI/CD — Validate & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  quality-and-security:
+    name: CI — Secret Scan & Static Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          for f in index.html styles.css script.js; do
+            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
+          done
+
+      - name: Validate JavaScript syntax
+        run: node --check script.js
+
+      - name: Validate HTML landmarks & local asset references
+        run: |
+          python3 - <<'EOF'
+          import re, pathlib, sys
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          for tag in ("<header", "<nav", "<main", "<footer"):
+              if tag not in html:
+                  print(f"Missing semantic landmark: {tag}")
+                  sys.exit(1)
+
+          for m in re.finditer(r'<img\b[^>]*>', html):
+              if 'alt=' not in m.group(0):
+                  print(f"Image missing alt attribute: {m.group(0)}")
+                  sys.exit(1)
+
+          for ref in ("styles.css", "script.js"):
+              if ref not in html:
+                  print(f"Missing asset reference in index.html: {ref}")
+                  sys.exit(1)
+
+          print("HTML landmarks, alt attributes, and asset references OK.")
+          EOF
+
+      - name: Scan for leaked secrets or machine paths
+        run: |
+          if grep -rnE 'ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|C:\\\\Users\\\\' \
+            --exclude-dir=.git --exclude-dir=.github --exclude-dir=.agents .; then
+            echo "Potential secret or local machine path detected!"
+            exit 1
+          fi
+          echo "No secrets or machine paths detected."
+
+  deploy-pages:
+    name: CD — Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: quality-and-security
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage static site bundle
+        run: |
+          mkdir -p _site
+          cp index.html styles.css script.js _site/
+          if [ -d images ]; then cp -r images _site/; fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

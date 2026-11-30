@@ -20,5 +20,6 @@ credentials.json
 # Build & Logs
 dist/
 build/
+_site/
 coverage/
 *.log
