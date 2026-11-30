@@ -12,7 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // Scrollspy for sticky header nav
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const spySections = ["about", "capabilities", "projects", "stack", "faq"]
+const spySections = ["about", "capabilities", "projects", "weekly-log", "stack", "faq"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -199,6 +199,108 @@ faqRows.forEach((row) => {
     });
   });
 });
+
+// 7. Weekly Log Loader (from data/weekly-logs.json)
+const weeklyLogListEl = document.getElementById("weekly-log-list");
+const logCountBadgeEl = document.getElementById("log-count-badge");
+
+function createCornerNodes() {
+  return ["tl", "tr", "bl", "br"].map((pos) => {
+    const node = document.createElement("span");
+    node.className = `corner-node ${pos}`;
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  });
+}
+
+async function loadWeeklyLogs() {
+  if (!weeklyLogListEl) return;
+
+  try {
+    const res = await fetch("data/weekly-logs.json", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const logs = Array.isArray(data.logs) ? data.logs : [];
+
+    weeklyLogListEl.replaceChildren(...createCornerNodes());
+
+    if (logCountBadgeEl) {
+      const countText = String(logs.length).padStart(2, "0");
+      logCountBadgeEl.textContent = `${countText} ENTRIES`;
+    }
+
+    if (logs.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "log-empty";
+      empty.textContent = "Chưa có cập nhật nào.";
+      weeklyLogListEl.appendChild(empty);
+      return;
+    }
+
+    logs.forEach((item) => {
+      const article = document.createElement("article");
+      article.className = "log-entry";
+
+      const meta = document.createElement("div");
+      meta.className = "log-meta";
+
+      const weekEl = document.createElement("span");
+      weekEl.className = "log-week";
+      weekEl.textContent = item.week || "WEEK";
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "log-date";
+      dateEl.textContent = item.date || "";
+
+      meta.append(weekEl, dateEl);
+
+      const body = document.createElement("div");
+      body.className = "log-body";
+
+      const titleEl = document.createElement("h3");
+      titleEl.textContent = item.title || "";
+
+      const summaryEl = document.createElement("p");
+      summaryEl.textContent = item.summary || "";
+
+      body.append(titleEl, summaryEl);
+
+      if (item.tags) {
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "log-tags";
+        item.tags
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .forEach((tag) => {
+            const span = document.createElement("span");
+            span.textContent = tag;
+            tagsWrap.appendChild(span);
+          });
+        body.appendChild(tagsWrap);
+      }
+
+      if (item.image) {
+        const img = document.createElement("img");
+        img.className = "log-thumb";
+        img.src = item.image;
+        img.alt = item.title || "Weekly update";
+        body.appendChild(img);
+      }
+
+      article.append(meta, body);
+      weeklyLogListEl.appendChild(article);
+    });
+  } catch {
+    weeklyLogListEl.replaceChildren(...createCornerNodes());
+    const errEl = document.createElement("div");
+    errEl.className = "log-empty";
+    errEl.textContent = "Không tải được dữ liệu weekly-logs.json.";
+    weeklyLogListEl.appendChild(errEl);
+  }
+}
+
+loadWeeklyLogs();
 
 // 6. Footer Year
 const yearEl = document.getElementById("year");

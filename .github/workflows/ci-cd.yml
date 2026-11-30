@@ -26,12 +26,14 @@ jobs:
 
       - name: Check required files exist
         run: |
-          for f in index.html styles.css script.js; do
+          for f in index.html styles.css script.js data/weekly-logs.json; do
             test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
           done
 
-      - name: Validate JavaScript syntax
-        run: node --check script.js
+      - name: Validate JavaScript syntax & JSON data
+        run: |
+          node --check script.js
+          python3 -m json.tool data/weekly-logs.json > /dev/null
 
       - name: Validate HTML landmarks & local asset references
         run: |
@@ -82,6 +84,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css script.js _site/
+          if [ -d data ]; then cp -r data _site/; fi
           if [ -d images ]; then cp -r images _site/; fi
 
       - name: Setup Pages

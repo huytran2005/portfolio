@@ -772,7 +772,115 @@ button {
 }
 
 /* ==========================================================================
-   5. Tech Stack Grid (Clients Grid Motif)
+   5. Weekly Log (Data-Driven)
+   ========================================================================== */
+.log-count-badge {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid var(--black);
+  background-color: var(--lime);
+  color: var(--black);
+}
+
+.weekly-log-list {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px 40px;
+  padding: 32px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.log-entry:last-child {
+  border-bottom: none;
+}
+
+.log-entry:hover {
+  background-color: var(--paper-hover);
+}
+
+.log-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.log-week {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border: 1px solid var(--black);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.log-entry:first-of-type .log-week {
+  background-color: var(--lime);
+  color: var(--black);
+}
+
+.log-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.log-body h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.log-body p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.log-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.log-tags span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.log-thumb {
+  margin-top: 16px;
+  max-width: 360px;
+  border: 1px solid var(--line);
+  display: block;
+  object-fit: cover;
+}
+
+.log-empty {
+  padding: 32px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   6. Tech Stack Grid (Clients Grid Motif)
    ========================================================================== */
 .stack-grid {
   display: grid;
@@ -1204,7 +1312,8 @@ button {
 
   .hero-grid,
   .feature-row,
-  .banner-split {
+  .banner-split,
+  .log-entry {
     grid-template-columns: 1fr;
   }
 
