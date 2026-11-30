@@ -12,7 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // Scrollspy for sticky header nav
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const spySections = ["about", "capabilities", "projects", "stack", "faq"]
+const spySections = ["about", "projects", "stack", "faq"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
