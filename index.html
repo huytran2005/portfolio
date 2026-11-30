@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huy Tran — Developer &amp; UI/UX Builder</title>
+  <meta name="description" content="Portfolio cá nhân của Huy Tran (@huytran2005) theo phong cách Swiss-grid &amp; Neo-brutalist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Page Transition Curtain -->
+  <div class="page-curtain" id="page-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-brand">HUYTRAN.DEV</span>
+      <span class="curtain-bar"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Huy Tran Home">
+        <svg class="brand-svg" viewBox="0 0 112 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 4V24M4 14H18M18 4V24" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+          <path d="M30 4V17C30 21 33 24 37.5 24C42 24 45 21 45 17V4" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+          <path d="M56 4L64.5 15V24M73 4L64.5 15" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="88" cy="14" r="5" fill="#e0f94c" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link is-active">About</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#stack" class="nav-link">Tech Stack</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact-cta" class="pill-cta">
+          <span>Contact</span>
+          <span class="pill-cta-badge" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero & Studio Intro -->
+    <section class="section-hero container" id="about">
+      <div class="hero-grid reveal">
+        <div class="hero-title-col">
+          <p class="eyebrow-mono">PORTFOLIO / @HUYTRAN2005</p>
+          <h1 class="display-heading has-lime-glow">
+            About<br />Huy Tran
+          </h1>
+        </div>
+
+        <div class="hero-intro-col">
+          <p class="intro-lead">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+          </p>
+          <p class="intro-sub">
+            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+          </p>
+
+          <div class="hero-actions">
+            <button id="copy-email-btn" class="pixel-btn" type="button" data-email="huytran2005@example.com">
+              <span id="copy-email-text">Copy Email</span>
+              <span class="btn-arrow">↗</span>
+            </button>
+            <a class="outline-btn" href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer">
+              <span>GitHub Profile</span>
+              <span class="btn-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width Framed Workspace Banner -->
+      <div class="hero-banner frame-box reveal">
+        <span class="corner-node tl" aria-hidden="true"></span>
+        <span class="corner-node tr" aria-hidden="true"></span>
+        <span class="corner-node bl" aria-hidden="true"></span>
+        <span class="corner-node br" aria-hidden="true"></span>
+
+        <div class="banner-split">
+          <div class="banner-inner">
+            <div class="banner-meta-row">
+              <div class="banner-tag">VIỆT NAM · GMT+7</div>
+              <div class="banner-clock" id="live-time">--:--:--</div>
+            </div>
+
+            <div class="banner-center">
+              <div class="banner-badge">LOREM IPSUM</div>
+              <h2 class="banner-statement">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.
+              </h2>
+            </div>
+
+            <div class="banner-footer-row">
+              <span>LOREM: IPSUM DOLOR SIT AMET</span>
+              <span>CONSECTETUR ADIPISCING</span>
+            </div>
+          </div>
+
+          <div class="banner-photo-frame">
+            <div class="photo-placeholder" aria-hidden="true">
+              <span class="photo-placeholder-tag">IMAGE</span>
+              <span class="photo-placeholder-path">images/profile.jpg</span>
+            </div>
+            <img
+              src="images/profile.jpg"
+              alt="Huy Tran"
+              class="banner-photo"
+              onerror="this.style.display='none'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Capabilities (What I Can Do) -->
+    <section class="section-block container" id="capabilities">
+      <div class="section-header reveal">
+        <p class="eyebrow-mono">01 / CAPABILITIES</p>
+        <h2 class="section-heading has-lime-glow">What I Can Do<br />for Your Product</h2>
+      </div>
+
+      <div class="services-grid reveal">
+        <article class="service-cell frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="8" y="8" width="24" height="24" fill="#e0f94c"/>
+              <rect x="4" y="4" width="24" height="24" stroke="#000" stroke-width="1.8"/>
+              <path d="M10 16H22M16 10V22" stroke="#000" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>UI/UX Design</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+        </article>
+
+        <article class="service-cell frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="24" cy="22" r="10" fill="#e0f94c"/>
+              <rect x="4" y="6" width="26" height="20" stroke="#000" stroke-width="1.8"/>
+              <path d="M11 13L15 16L11 19M17 19H22" stroke="#000" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>Web Development</h3>
+          <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        </article>
+
+        <article class="service-cell frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="12" y="12" width="20" height="20" fill="#e0f94c"/>
+              <circle cx="16" cy="16" r="10" stroke="#000" stroke-width="1.8"/>
+              <path d="M16 10V22M10 16H22" stroke="#000" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>Backend &amp; APIs</h3>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p>
+        </article>
+
+        <article class="service-cell frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="22,8 34,30 10,30" fill="#e0f94c"/>
+              <polygon points="16,6 28,28 4,28" stroke="#000" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <h3>Frontend Polish</h3>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt.</p>
+        </article>
+      </div>
+
+      <!-- 2-Column Feature Row -->
+      <div class="feature-row reveal">
+        <article class="feature-card frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="feature-visual visual-grid-a" aria-hidden="true">
+            <span class="visual-label">01 / LOREM IPSUM</span>
+          </div>
+          <div class="feature-body">
+            <h3>Lorem Ipsum Dolor Sit Amet</h3>
+            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+          </div>
+        </article>
+
+        <article class="feature-card frame-box">
+          <span class="corner-node tl" aria-hidden="true"></span>
+          <span class="corner-node tr" aria-hidden="true"></span>
+          <span class="corner-node bl" aria-hidden="true"></span>
+          <span class="corner-node br" aria-hidden="true"></span>
+          <div class="feature-visual visual-grid-b" aria-hidden="true">
+            <span class="visual-label">02 / CONSECTETUR</span>
+          </div>
+          <div class="feature-body">
+            <h3>Consectetur Adipiscing Elit</h3>
+            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Key Metrics Strip -->
+    <section class="section-metrics container reveal" aria-label="Key Metrics">
+      <div class="metrics-strip frame-box">
+        <span class="corner-node tl" aria-hidden="true"></span>
+        <span class="corner-node tr" aria-hidden="true"></span>
+        <span class="corner-node bl" aria-hidden="true"></span>
+        <span class="corner-node br" aria-hidden="true"></span>
+
+        <div class="metric-cell">
+          <div class="metric-value" data-count="3" data-suffix="+">0+</div>
+          <div class="metric-label">Years Coding &amp; Building</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value" data-count="15" data-suffix="+">0+</div>
+          <div class="metric-label">Web &amp; UI Projects</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value" data-count="8" data-suffix="+">0+</div>
+          <div class="metric-label">Core Technologies</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-value" data-count="100" data-suffix="%">0%</div>
+          <div class="metric-label">Attention to Detail</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Selected Projects (Hanging Card Carousel) -->
+    <section class="section-block container" id="projects">
+      <div class="section-header-split reveal">
+        <div>
+          <p class="eyebrow-mono">02 / SELECTED WORKS</p>
+          <h2 class="section-heading has-lime-glow">Featured<br />Projects</h2>
+        </div>
+        <div class="carousel-counter" id="carousel-counter">01/04</div>
+      </div>
+
+      <div class="hanger-stage reveal">
+        <div class="hanger-wire" aria-hidden="true"></div>
+        <div class="hanger-track" id="hanger-track">
+          <article class="hanger-card is-active" data-index="0">
+            <div class="hanger-pin" aria-hidden="true"></div>
+            <div class="hanger-top">
+              <span class="hanger-num">01</span>
+              <span class="hanger-badge">UI/UX + FRONTEND</span>
+            </div>
+            <h3>Project Title 01</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+            <div class="hanger-tags">
+              <span>HTML5</span><span>CSS Grid</span><span>JavaScript</span>
+            </div>
+            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+          </article>
+
+          <article class="hanger-card" data-index="1">
+            <div class="hanger-pin" aria-hidden="true"></div>
+            <div class="hanger-top">
+              <span class="hanger-num">02</span>
+              <span class="hanger-badge">FULLSTACK WEB</span>
+            </div>
+            <h3>Project Title 02</h3>
+            <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p>
+            <div class="hanger-tags">
+              <span>React</span><span>TypeScript</span><span>Node.js</span>
+            </div>
+            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+          </article>
+
+          <article class="hanger-card" data-index="2">
+            <div class="hanger-pin" aria-hidden="true"></div>
+            <div class="hanger-top">
+              <span class="hanger-num">03</span>
+              <span class="hanger-badge">COMPUTER VISION</span>
+            </div>
+            <h3>Project Title 03</h3>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            <div class="hanger-tags">
+              <span>Python</span><span>OpenCV</span><span>Vision</span>
+            </div>
+            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+          </article>
+
+          <article class="hanger-card" data-index="3">
+            <div class="hanger-pin" aria-hidden="true"></div>
+            <div class="hanger-top">
+              <span class="hanger-num">04</span>
+              <span class="hanger-badge">DESIGN SYSTEM</span>
+            </div>
+            <h3>Project Title 04</h3>
+            <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</p>
+            <div class="hanger-tags">
+              <span>Figma</span><span>Tokens</span><span>CSS3</span>
+            </div>
+            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+          </article>
+        </div>
+
+        <div class="hanger-controls">
+          <button type="button" class="hanger-arrow" id="prev-project" aria-label="Previous project">←</button>
+          <div class="hanger-progress">
+            <div class="hanger-progress-bar" id="hanger-progress-bar"></div>
+          </div>
+          <button type="button" class="hanger-arrow" id="next-project" aria-label="Next project">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tech Stack Logo Grid -->
+    <section class="section-block container" id="stack">
+      <div class="section-header-center reveal">
+        <p class="eyebrow-mono">03 / TECH STACK</p>
+        <h2 class="section-heading has-lime-glow">Tools &amp; Stack</h2>
+        <p class="section-subtitle">Các công nghệ, ngôn ngữ và công cụ mình sử dụng hằng ngày để biến ý tưởng thành sản phẩm.</p>
+      </div>
+
+      <div class="stack-grid frame-box reveal">
+        <span class="corner-node tl" aria-hidden="true"></span>
+        <span class="corner-node tr" aria-hidden="true"></span>
+        <span class="corner-node bl" aria-hidden="true"></span>
+        <span class="corner-node br" aria-hidden="true"></span>
+
+        <div class="stack-cell"><span class="stack-name">HTML5</span><span class="stack-cat">Semantic Markup</span></div>
+        <div class="stack-cell"><span class="stack-name">CSS3</span><span class="stack-cat">Grid &amp; Motion</span></div>
+        <div class="stack-cell"><span class="stack-name">JavaScript</span><span class="stack-cat">ESNext</span></div>
+        <div class="stack-cell"><span class="stack-name">TypeScript</span><span class="stack-cat">Type Safety</span></div>
+        <div class="stack-cell"><span class="stack-name">React</span><span class="stack-cat">UI Architecture</span></div>
+        <div class="stack-cell"><span class="stack-name">Node.js</span><span class="stack-cat">APIs &amp; Runtime</span></div>
+        <div class="stack-cell"><span class="stack-name">Git &amp; GitHub</span><span class="stack-cat">Version Control</span></div>
+        <div class="stack-cell"><span class="stack-name">Figma</span><span class="stack-cat">UI/UX &amp; Systems</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Common Questions / FAQ (Horizontal-Expanding Accordion) -->
+    <section class="section-block container" id="faq">
+      <div class="section-header reveal">
+        <p class="eyebrow-mono">04 / FAQ</p>
+        <h2 class="section-heading has-lime-glow">Common<br />Questions</h2>
+      </div>
+
+      <div class="faq-rows reveal" id="faq-container">
+        <div class="faq-row">
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Lorem ipsum dolor sit amet, consectetur?</div>
+            <div class="faq-a">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Ut enim ad minim veniam, quis nostrud?</div>
+            <div class="faq-a">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Duis aute irure dolor in reprehenderit?</div>
+            <div class="faq-a">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+        </div>
+
+        <div class="faq-row">
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Excepteur sint occaecat cupidatat non?</div>
+            <div class="faq-a">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Sed ut perspiciatis unde omnis iste natus?</div>
+            <div class="faq-a">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+
+          <article class="faq-card frame-box" tabindex="0">
+            <span class="corner-node tl" aria-hidden="true"></span>
+            <span class="corner-node tr" aria-hidden="true"></span>
+            <span class="corner-node bl" aria-hidden="true"></span>
+            <span class="corner-node br" aria-hidden="true"></span>
+            <div class="faq-q">Nemo enim ipsam voluptatem quia voluptas?</div>
+            <div class="faq-a">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos.</div>
+            <button type="button" class="faq-toggle" aria-label="Toggle answer">+</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Bottom CTA Band -->
+    <section class="site-cta" id="contact-cta">
+      <div class="container cta-inner reveal">
+        <p class="eyebrow-mono">LET'S COLLABORATE</p>
+        <h2 class="cta-heading">From Idea to Launch,<br />We Build It Together</h2>
+        <p class="cta-sub">Có ý tưởng thú vị hoặc đang tìm kiếm một Developer đồng hành? Nhắn mình bất cứ lúc nào.</p>
+        <a href="mailto:huytran2005@example.com" class="cta-pill-btn">
+          <span>Tell Me About Your Project</span>
+          <span class="cta-pill-badge" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Full-Bleed Black Footer -->
+  <footer class="site-footer">
+    <div class="footer-halftone" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-top-logo">
+        <svg class="brand-svg" viewBox="0 0 112 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 4V24M4 14H18M18 4V24" stroke="#ffffff" stroke-width="3.2" stroke-linecap="square"/>
+          <path d="M30 4V17C30 21 33 24 37.5 24C42 24 45 21 45 17V4" stroke="#ffffff" stroke-width="3.2" stroke-linecap="square"/>
+          <path d="M56 4L64.5 15V24M73 4L64.5 15" stroke="#ffffff" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="88" cy="14" r="5" fill="#e0f94c"/>
+        </svg>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#about">About</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#projects">Projects</a>
+          <a href="#stack">Tech Stack</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <span>UI/UX Design</span>
+          <span>Web Development</span>
+          <span>Backend &amp; APIs</span>
+          <span>Design Systems</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="#">LinkedIn ↗</a>
+          <a href="#">Facebook ↗</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <span>Việt Nam (GMT+7)</span>
+          <button type="button" class="footer-copy-btn" data-email="huytran2005@example.com">
+            <span id="footer-email-label">huytran2005@example.com</span>
+            <span class="copy-tag">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="footer-bio">
+        Huy Tran (@huytran2005) — Developer &amp; UI/UX Builder tập trung vào giao diện web tối giản, hệ thống lưới rõ ràng và trải nghiệm người dùng mượt mà.
+      </p>
+
+      <div class="footer-wordmark-row">
+        <div class="footer-giant-wordmark" aria-hidden="true">HUYTRAN.DEV</div>
+        <a href="#top" class="back-to-top" aria-label="Back to top">
+          <svg class="rotating-stamp" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="stamp-circle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+            </defs>
+            <text fill="#ffffff" font-size="8.5" font-weight="600" letter-spacing="2.4">
+              <textPath href="#stamp-circle">• BACK • TO • TOP • BACK • TO • TOP </textPath>
+            </text>
+          </svg>
+          <span class="back-arrow">↑</span>
+        </a>
+      </div>
+
+      <div class="footer-legal">
+        <span>© <span id="year"></span> Huy Tran (@huytran2005). All Rights Reserved.</span>
+        <span>Inspired by Swiss-grid &amp; JVDS Studio aesthetic.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
