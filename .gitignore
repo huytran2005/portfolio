@@ -6,3 +6,19 @@ Thumbs.db
 
 # Dependencies (if added later)
 node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.*
+credentials.json
+
+# Build & Logs
+dist/
+build/
+coverage/
+*.log
