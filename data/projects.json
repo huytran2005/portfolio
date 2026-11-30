@@ -1,0 +1,83 @@
+{
+  "projects": [
+    {
+      "id": "project-01",
+      "num": "01",
+      "badge": "UI/UX + FRONTEND",
+      "title": "Project Title 01",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
+      "tags": "HTML5, CSS Grid, JavaScript",
+      "link": "https://github.com/huytran2005",
+      "weeks": [
+        {
+          "week": "WEEK 02",
+          "date": "2026-11-30",
+          "work": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
+          "challenges": "Sed do eiusmod tempor incididunt — quis nostrud exercitation ullamco laboris.",
+          "image": ""
+        },
+        {
+          "week": "WEEK 01",
+          "date": "2026-11-23",
+          "work": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
+          "challenges": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": "project-02",
+      "num": "02",
+      "badge": "FULLSTACK WEB",
+      "title": "Project Title 02",
+      "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+      "tags": "React, TypeScript, Node.js",
+      "link": "https://github.com/huytran2005",
+      "weeks": [
+        {
+          "week": "WEEK 01",
+          "date": "2026-11-25",
+          "work": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+          "challenges": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": "project-03",
+      "num": "03",
+      "badge": "COMPUTER VISION",
+      "title": "Project Title 03",
+      "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "tags": "Python, OpenCV, Vision",
+      "link": "https://github.com/huytran2005",
+      "weeks": [
+        {
+          "week": "WEEK 01",
+          "date": "2026-11-20",
+          "work": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem.",
+          "challenges": "Accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae.",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "id": "project-04",
+      "num": "04",
+      "badge": "DESIGN SYSTEM",
+      "title": "Project Title 04",
+      "summary": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
+      "tags": "Figma, Tokens, CSS3",
+      "link": "https://github.com/huytran2005",
+      "weeks": [
+        {
+          "week": "WEEK 01",
+          "date": "2026-11-18",
+          "work": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit.",
+          "challenges": "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis.",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

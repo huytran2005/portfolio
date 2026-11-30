@@ -35,7 +35,6 @@
         <a href="#about" class="nav-link is-active">About</a>
         <a href="#capabilities" class="nav-link">Capabilities</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#weekly-log" class="nav-link">Weekly Log</a>
         <a href="#stack" class="nav-link">Tech Stack</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
@@ -268,7 +267,7 @@
       <div class="hanger-stage reveal">
         <div class="hanger-wire" aria-hidden="true"></div>
         <div class="hanger-track" id="hanger-track">
-          <article class="hanger-card is-active" data-index="0">
+          <article class="hanger-card is-active" data-index="0" data-project-id="project-01">
             <div class="hanger-pin" aria-hidden="true"></div>
             <div class="hanger-top">
               <span class="hanger-num">01</span>
@@ -279,10 +278,10 @@
             <div class="hanger-tags">
               <span>HTML5</span><span>CSS Grid</span><span>JavaScript</span>
             </div>
-            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+            <button type="button" class="hanger-link project-detail-btn" data-project-id="project-01">Xem chi tiết ↗</button>
           </article>
 
-          <article class="hanger-card" data-index="1">
+          <article class="hanger-card" data-index="1" data-project-id="project-02">
             <div class="hanger-pin" aria-hidden="true"></div>
             <div class="hanger-top">
               <span class="hanger-num">02</span>
@@ -293,10 +292,10 @@
             <div class="hanger-tags">
               <span>React</span><span>TypeScript</span><span>Node.js</span>
             </div>
-            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+            <button type="button" class="hanger-link project-detail-btn" data-project-id="project-02">Xem chi tiết ↗</button>
           </article>
 
-          <article class="hanger-card" data-index="2">
+          <article class="hanger-card" data-index="2" data-project-id="project-03">
             <div class="hanger-pin" aria-hidden="true"></div>
             <div class="hanger-top">
               <span class="hanger-num">03</span>
@@ -307,10 +306,10 @@
             <div class="hanger-tags">
               <span>Python</span><span>OpenCV</span><span>Vision</span>
             </div>
-            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+            <button type="button" class="hanger-link project-detail-btn" data-project-id="project-03">Xem chi tiết ↗</button>
           </article>
 
-          <article class="hanger-card" data-index="3">
+          <article class="hanger-card" data-index="3" data-project-id="project-04">
             <div class="hanger-pin" aria-hidden="true"></div>
             <div class="hanger-top">
               <span class="hanger-num">04</span>
@@ -321,7 +320,7 @@
             <div class="hanger-tags">
               <span>Figma</span><span>Tokens</span><span>CSS3</span>
             </div>
-            <a href="https://github.com/huytran2005" target="_blank" rel="noopener noreferrer" class="hanger-link">Xem chi tiết ↗</a>
+            <button type="button" class="hanger-link project-detail-btn" data-project-id="project-04">Xem chi tiết ↗</button>
           </article>
         </div>
 
@@ -335,26 +334,7 @@
       </div>
     </section>
 
-    <!-- 5. Weekly Log (Data-driven via data/weekly-logs.json) -->
-    <section class="section-block container" id="weekly-log">
-      <div class="section-header-split reveal">
-        <div>
-          <p class="eyebrow-mono">03 / WEEKLY LOG</p>
-          <h2 class="section-heading has-lime-glow">Weekly<br />Updates</h2>
-        </div>
-        <div class="log-count-badge" id="log-count-badge">00 ENTRIES</div>
-      </div>
-
-      <div class="weekly-log-list frame-box reveal" id="weekly-log-list">
-        <span class="corner-node tl" aria-hidden="true"></span>
-        <span class="corner-node tr" aria-hidden="true"></span>
-        <span class="corner-node bl" aria-hidden="true"></span>
-        <span class="corner-node br" aria-hidden="true"></span>
-        <div class="log-empty">Loading weekly logs...</div>
-      </div>
-    </section>
-
-    <!-- 6. Tech Stack Logo Grid -->
+    <!-- 5. Tech Stack Logo Grid -->
     <section class="section-block container" id="stack">
       <div class="section-header-center reveal">
         <p class="eyebrow-mono">03 / TECH STACK</p>
@@ -486,7 +466,6 @@
           <a href="#about">About</a>
           <a href="#capabilities">Capabilities</a>
           <a href="#projects">Projects</a>
-          <a href="#weekly-log">Weekly Log</a>
           <a href="#stack">Tech Stack</a>
           <a href="#faq">FAQ</a>
         </div>
@@ -541,6 +520,40 @@
       </div>
     </div>
   </footer>
+
+  <!-- Project Detail Modal (Weekly Progress & Challenges) -->
+  <div class="project-modal-backdrop" id="project-modal" hidden>
+    <div class="project-modal frame-box" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <span class="corner-node tl" aria-hidden="true"></span>
+      <span class="corner-node tr" aria-hidden="true"></span>
+      <span class="corner-node bl" aria-hidden="true"></span>
+      <span class="corner-node br" aria-hidden="true"></span>
+
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-badges">
+            <span class="hanger-num" id="modal-project-num">01</span>
+            <span class="hanger-badge" id="modal-project-badge">CATEGORY</span>
+          </div>
+          <h2 id="modal-project-title">Project Title</h2>
+          <p class="modal-summary" id="modal-project-summary"></p>
+          <div class="hanger-tags" id="modal-project-tags"></div>
+        </div>
+        <div class="modal-header-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="outline-btn modal-ext-link" id="modal-project-link">
+            <span>GitHub / Demo</span>
+            <span>↗</span>
+          </a>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close project details">×</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section-label">WEEKLY PROGRESS &amp; CHALLENGES</div>
+        <div class="modal-timeline" id="modal-timeline"></div>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

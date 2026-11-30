@@ -3,36 +3,64 @@ media:
   output: images
 
 content:
-  - name: weekly_logs
-    label: Weekly Logs
+  - name: projects
+    label: Projects & Weekly Logs
     type: file
-    path: data/weekly-logs.json
+    path: data/projects.json
     format: json
     fields:
-      - name: logs
-        label: Weekly Entries
+      - name: projects
+        label: Projects
         type: object
         list: true
         fields:
-          - name: week
-            label: Week Label
+          - name: id
+            label: Project ID (e.g. project-01)
             type: string
             required: true
-          - name: date
-            label: Date
-            type: date
+          - name: num
+            label: Number (e.g. 01)
+            type: string
+            required: true
+          - name: badge
+            label: Category Badge
+            type: string
             required: true
           - name: title
-            label: Title
+            label: Project Title
             type: string
             required: true
           - name: summary
-            label: What I Did
+            label: Short Summary
             type: text
             required: true
           - name: tags
-            label: Tags (comma-separated)
+            label: Tech Tags (comma-separated)
             type: string
-          - name: image
-            label: Optional Image
-            type: image
+          - name: link
+            label: GitHub / Demo URL
+            type: string
+          - name: weeks
+            label: Weekly Progress & Challenges
+            type: object
+            list: true
+            fields:
+              - name: week
+                label: Week (e.g. WEEK 01)
+                type: string
+                required: true
+              - name: date
+                label: Date
+                type: date
+                required: true
+              - name: work
+                label: What I Did
+                type: text
+                required: true
+              - name: challenges
+                label: Challenges & Solutions
+                type: text
+                required: true
+              - name: image
+                label: Optional Image
+                type: image

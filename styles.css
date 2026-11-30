@@ -772,111 +772,189 @@ button {
 }
 
 /* ==========================================================================
-   5. Weekly Log (Data-Driven)
+   5. Project Detail Modal (Weekly Progress & Challenges)
    ========================================================================== */
-.log-count-badge {
-  font-family: var(--font-mono);
+.project-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.project-modal-backdrop[hidden] {
+  display: none;
+}
+
+.project-modal {
+  width: 100%;
+  max-width: 920px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--paper);
+}
+
+.modal-badges {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.modal-summary {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 16px;
+  max-width: 580px;
+}
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.modal-ext-link {
+  padding: 9px 16px;
   font-size: 13px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border: 1px solid var(--black);
+}
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+  background-color: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
   background-color: var(--lime);
   color: var(--black);
 }
 
-.weekly-log-list {
+.modal-body {
+  padding: 32px;
+}
+
+.modal-section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.modal-timeline {
   display: flex;
   flex-direction: column;
-  background-color: var(--paper);
+  border: 1px solid var(--line);
 }
 
-.log-entry {
+.week-block {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 24px 40px;
-  padding: 32px;
+  grid-template-columns: 160px 1fr;
+  gap: 20px 32px;
+  padding: 24px;
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.2s ease;
 }
 
-.log-entry:last-child {
+.week-block:last-child {
   border-bottom: none;
 }
 
-.log-entry:hover {
-  background-color: var(--paper-hover);
-}
-
-.log-meta {
+.week-meta {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
 }
 
-.log-week {
+.week-pill {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
   border: 1px solid var(--black);
   background-color: var(--paper);
-  color: var(--ink);
 }
 
-.log-entry:first-of-type .log-week {
+.week-block:first-child .week-pill {
   background-color: var(--lime);
-  color: var(--black);
 }
 
-.log-date {
+.week-date {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--muted);
 }
 
-.log-body h3 {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.log-body p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-
-.log-tags {
+.week-content {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.log-tags span {
+.week-field-label {
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  background-color: var(--paper);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.week-content p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.week-challenge-box {
+  padding: 14px 16px;
+  border-left: 3px solid var(--black);
+  background-color: var(--paper-hover);
+}
+
+.week-challenge-box p {
   color: var(--ink);
 }
 
-.log-thumb {
-  margin-top: 16px;
-  max-width: 360px;
+.week-thumb {
+  max-width: 100%;
+  max-height: 260px;
   border: 1px solid var(--line);
-  display: block;
   object-fit: cover;
-}
-
-.log-empty {
-  padding: 32px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--muted);
 }
 
 /* ==========================================================================
@@ -1313,8 +1391,10 @@ button {
   .hero-grid,
   .feature-row,
   .banner-split,
-  .log-entry {
+  .week-block,
+  .modal-header {
     grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .banner-photo-frame {

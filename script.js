@@ -12,7 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // Scrollspy for sticky header nav
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const spySections = ["about", "capabilities", "projects", "weekly-log", "stack", "faq"]
+const spySections = ["about", "capabilities", "projects", "stack", "faq"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -200,107 +200,154 @@ faqRows.forEach((row) => {
   });
 });
 
-// 7. Weekly Log Loader (from data/weekly-logs.json)
-const weeklyLogListEl = document.getElementById("weekly-log-list");
-const logCountBadgeEl = document.getElementById("log-count-badge");
+// 7. Projects Data & Detail Modal (Weekly Progress & Challenges)
+const projectModal = document.getElementById("project-modal");
+const modalCloseBtn = document.getElementById("modal-close-btn");
+const modalNum = document.getElementById("modal-project-num");
+const modalBadge = document.getElementById("modal-project-badge");
+const modalTitle = document.getElementById("modal-project-title");
+const modalSummary = document.getElementById("modal-project-summary");
+const modalTags = document.getElementById("modal-project-tags");
+const modalLink = document.getElementById("modal-project-link");
+const modalTimeline = document.getElementById("modal-timeline");
 
-function createCornerNodes() {
-  return ["tl", "tr", "bl", "br"].map((pos) => {
-    const node = document.createElement("span");
-    node.className = `corner-node ${pos}`;
-    node.setAttribute("aria-hidden", "true");
-    return node;
+let projectsMap = new Map();
+
+function openProjectModal(projectId) {
+  const project = projectsMap.get(projectId);
+  if (!project || !projectModal) return;
+
+  modalNum.textContent = project.num || "01";
+  modalBadge.textContent = project.badge || "PROJECT";
+  modalTitle.textContent = project.title || "Project";
+  modalSummary.textContent = project.summary || "";
+
+  if (modalLink) {
+    modalLink.href = project.link || "https://github.com/huytran2005";
+  }
+
+  modalTags.replaceChildren();
+  (project.tags || "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .forEach((tag) => {
+      const span = document.createElement("span");
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+  modalTimeline.replaceChildren();
+  const weeks = Array.isArray(project.weeks) ? project.weeks : [];
+
+  if (weeks.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "week-block";
+    empty.textContent = "Chưa có nhật ký tuần nào cho dự án này.";
+    modalTimeline.appendChild(empty);
+  } else {
+    weeks.forEach((w) => {
+      const block = document.createElement("div");
+      block.className = "week-block";
+
+      const meta = document.createElement("div");
+      meta.className = "week-meta";
+
+      const pill = document.createElement("span");
+      pill.className = "week-pill";
+      pill.textContent = w.week || "WEEK";
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "week-date";
+      dateEl.textContent = w.date || "";
+
+      meta.append(pill, dateEl);
+
+      const content = document.createElement("div");
+      content.className = "week-content";
+
+      const workWrap = document.createElement("div");
+      const workLabel = document.createElement("div");
+      workLabel.className = "week-field-label";
+      workLabel.textContent = "Công việc đã làm";
+      const workText = document.createElement("p");
+      workText.textContent = w.work || "";
+      workWrap.append(workLabel, workText);
+      content.appendChild(workWrap);
+
+      if (w.challenges) {
+        const chalBox = document.createElement("div");
+        chalBox.className = "week-challenge-box";
+        const chalLabel = document.createElement("div");
+        chalLabel.className = "week-field-label";
+        chalLabel.textContent = "Khó khăn & Cách xử lý";
+        const chalText = document.createElement("p");
+        chalText.textContent = w.challenges;
+        chalBox.append(chalLabel, chalText);
+        content.appendChild(chalBox);
+      }
+
+      if (w.image) {
+        const img = document.createElement("img");
+        img.className = "week-thumb";
+        img.src = w.image;
+        img.alt = `${project.title} - ${w.week}`;
+        content.appendChild(img);
+      }
+
+      block.append(meta, content);
+      modalTimeline.appendChild(block);
+    });
+  }
+
+  projectModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeProjectModal() {
+  if (!projectModal) return;
+  projectModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+if (modalCloseBtn) {
+  modalCloseBtn.addEventListener("click", closeProjectModal);
+}
+
+if (projectModal) {
+  projectModal.addEventListener("click", (e) => {
+    if (e.target === projectModal) closeProjectModal();
   });
 }
 
-async function loadWeeklyLogs() {
-  if (!weeklyLogListEl) return;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && projectModal && !projectModal.hidden) {
+    closeProjectModal();
+  }
+});
 
+async function loadProjectsData() {
   try {
-    const res = await fetch("data/weekly-logs.json", { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const res = await fetch("data/projects.json", { cache: "no-store" });
+    if (!res.ok) return;
     const data = await res.json();
-    const logs = Array.isArray(data.logs) ? data.logs : [];
-
-    weeklyLogListEl.replaceChildren(...createCornerNodes());
-
-    if (logCountBadgeEl) {
-      const countText = String(logs.length).padStart(2, "0");
-      logCountBadgeEl.textContent = `${countText} ENTRIES`;
-    }
-
-    if (logs.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "log-empty";
-      empty.textContent = "Chưa có cập nhật nào.";
-      weeklyLogListEl.appendChild(empty);
-      return;
-    }
-
-    logs.forEach((item) => {
-      const article = document.createElement("article");
-      article.className = "log-entry";
-
-      const meta = document.createElement("div");
-      meta.className = "log-meta";
-
-      const weekEl = document.createElement("span");
-      weekEl.className = "log-week";
-      weekEl.textContent = item.week || "WEEK";
-
-      const dateEl = document.createElement("span");
-      dateEl.className = "log-date";
-      dateEl.textContent = item.date || "";
-
-      meta.append(weekEl, dateEl);
-
-      const body = document.createElement("div");
-      body.className = "log-body";
-
-      const titleEl = document.createElement("h3");
-      titleEl.textContent = item.title || "";
-
-      const summaryEl = document.createElement("p");
-      summaryEl.textContent = item.summary || "";
-
-      body.append(titleEl, summaryEl);
-
-      if (item.tags) {
-        const tagsWrap = document.createElement("div");
-        tagsWrap.className = "log-tags";
-        item.tags
-          .split(",")
-          .map((t) => t.trim())
-          .filter(Boolean)
-          .forEach((tag) => {
-            const span = document.createElement("span");
-            span.textContent = tag;
-            tagsWrap.appendChild(span);
-          });
-        body.appendChild(tagsWrap);
-      }
-
-      if (item.image) {
-        const img = document.createElement("img");
-        img.className = "log-thumb";
-        img.src = item.image;
-        img.alt = item.title || "Weekly update";
-        body.appendChild(img);
-      }
-
-      article.append(meta, body);
-      weeklyLogListEl.appendChild(article);
+    const list = Array.isArray(data.projects) ? data.projects : [];
+    list.forEach((proj) => {
+      if (proj.id) projectsMap.set(proj.id, proj);
     });
   } catch {
-    weeklyLogListEl.replaceChildren(...createCornerNodes());
-    const errEl = document.createElement("div");
-    errEl.className = "log-empty";
-    errEl.textContent = "Không tải được dữ liệu weekly-logs.json.";
-    weeklyLogListEl.appendChild(errEl);
+    // Keep static card markup if offline
   }
 }
 
-loadWeeklyLogs();
+document.querySelectorAll(".project-detail-btn").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openProjectModal(btn.dataset.projectId);
+  });
+});
+
+loadProjectsData();
 
 // 6. Footer Year
 const yearEl = document.getElementById("year");
