@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1.8 — User Flow & Low-Fi Wireframe (5 Thành viên)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 32px;
+      line-height: 1.45;
+    }
+    .container { max-width: 1520px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    .header {
+      background: #111827; color: #fff; padding: 24px 28px; border-radius: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .header p { font-size: 13px; color: #d1d5db; }
+    .badge-white {
+      background: #fff; color: #111827; font-size: 11px; font-weight: 700;
+      padding: 6px 12px; border-radius: 6px; white-space: nowrap;
+    }
+
+    /* Flow Overview Bar */
+    .flow-bar {
+      background: #fff; border: 1.5px solid #111827; border-radius: 10px; padding: 18px 22px;
+    }
+    .flow-bar h2 { font-size: 14px; font-weight: 700; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .flow-steps { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flow-node {
+      background: #f9fafb; border: 1.5px solid #374151; border-radius: 6px;
+      padding: 8px 12px; font-size: 12px; font-weight: 600;
+    }
+    .flow-node span { display: block; font-size: 10px; color: #6b7280; font-weight: 500; }
+    .arrow { font-size: 18px; font-weight: 700; color: #111827; }
+
+    /* Swimlane per member */
+    .lane {
+      background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 20px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .lane-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1.5px dashed #d1d5db; padding-bottom: 10px;
+    }
+    .lane-title { font-size: 15px; font-weight: 700; color: #111827; }
+    .lane-role {
+      font-size: 11px; font-weight: 600; background: #e5e7eb; color: #1f2937;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .screens-row { display: flex; align-items: stretch; gap: 16px; flex-wrap: wrap; }
+
+    /* Low-Fi Wireframe Card */
+    .screen-card {
+      width: 320px; background: #fff; border: 1.5px solid #111827; border-radius: 8px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .sc-top { display: flex; justify-content: space-between; align-items: center; }
+    .sc-id {
+      background: #111827; color: #fff; font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .sc-type {
+      background: #f3f4f6; color: #374151; border: 1px solid #d1d5db;
+      font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px;
+    }
+    .sc-title { font-size: 14px; font-weight: 700; color: #111827; }
+
+    /* Wireframe Skeleton */
+    .skel {
+      background: #f9fafb; border: 1px solid #9ca3af; border-radius: 4px;
+      padding: 8px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .skel-bar { height: 10px; background: #d1d5db; border-radius: 2px; }
+    .skel-body { display: flex; gap: 6px; height: 68px; }
+    .skel-side { width: 46px; background: #e5e7eb; border: 1px dashed #9ca3af; border-radius: 2px; }
+    .skel-main { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .skel-box { flex: 1; background: #e5e7eb; border: 1px dashed #9ca3af; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #6b7280; font-weight: 600; }
+    .skel-mobile { width: 92px; margin: 0 auto; border: 1.5px solid #6b7280; border-radius: 8px; padding: 5px; display: flex; flex-direction: column; gap: 4px; height: 78px; background: #fff; }
+    .skel-mobile .m-block { flex: 1; background: #e5e7eb; border-radius: 2px; }
+
+    .comp-label { font-size: 10px; font-weight: 700; color: #4b5563; text-transform: uppercase; }
+    .comp-list { font-size: 11.5px; color: #1f2937; padding-left: 14px; display: flex; flex-direction: column; gap: 3px; }
+    .nav-box {
+      margin-top: auto; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 4px;
+      padding: 6px 8px; font-size: 11px; font-weight: 600; color: #111827;
+    }
+    .connector { display: flex; align-items: center; font-size: 20px; font-weight: 700; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>USER FLOW & LOW-FI WIREFRAME — ĐỀ TÀI G1.8 (QUẢN LÝ CƠ SỞ PCCC)</h1>
+        <p>Xác định Danh sách màn hình (13 màn hình) • Bố cục (Low-Fi) • Thành phần giao diện • Điều hướng • Phân công 5 thành viên</p>
+      </div>
+      <div class="badge-white">LOW-FI WIREFRAME • NO AI</div>
+    </div>
+
+    <!-- Global Navigation Flow -->
+    <div class="flow-bar">
+      <h2>Sơ đồ Điều hướng Tổng quan (User Flow)</h2>
+      <div class="flow-steps">
+        <div class="flow-node">S-01 Đăng nhập (RBAC)<span>Admin / Leader / Inspector</span></div>
+        <div class="arrow">→</div>
+        <div class="flow-node">S-02 Dashboard Lãnh đạo<span>KPI • Biểu đồ • Cảnh báo</span></div>
+        <div class="arrow">→</div>
+        <div class="flow-node">S-04 / S-06 Hồ sơ Cơ sở<span>NĐ 136/50 • Thiết bị TT149</span></div>
+        <div class="arrow">↔</div>
+        <div class="flow-node">S-07 Bản đồ số GIS<span>PostGIS • Cluster • Trụ nước</span></div>
+        <div class="arrow">→</div>
+        <div class="flow-node">S-09 / S-03 Kế hoạch & Duyệt<span>Lập lịch → Phê duyệt</span></div>
+        <div class="arrow">→</div>
+        <div class="flow-node">S-11 → S-13 Mobile Offline<span>24 Tiêu chí → Mẫu PC10 + QR</span></div>
+        <div class="arrow">→</div>
+        <div class="flow-node">S-10 Phúc tra (15N)<span>Đếm ngược • Tái kiểm tra</span></div>
+      </div>
+    </div>
+
+    <!-- TV1 -->
+    <div class="lane">
+      <div class="lane-head">
+        <div class="lane-title">THÀNH VIÊN 1 (LEADER) — Khung chung & Dashboard Lãnh đạo</div>
+        <div class="lane-role">3 màn hình + Nối điều hướng tổng</div>
+      </div>
+      <div class="screens-row">
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-01</span><span class="sc-type">Web Auth</span></div>
+          <div class="sc-title">Đăng nhập & Phân quyền (RBAC)</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-main"><div class="skel-box">Form Đăng nhập (Email / Pass)</div><div class="skel-box">Nút Đăng nhập</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Logo PCCC + Tên hệ thống G1.8</li>
+            <li>Input Tài khoản, Mật khẩu, Quên MK</li>
+            <li>Điều hướng tự động theo Role RBAC</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-02 (Web) / S-11 (Mobile)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-02</span><span class="sc-type">Web Shell</span></div>
+          <div class="sc-title">Dashboard Lãnh đạo (Layout chung)</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">4 Ô KPI</div><div class="skel-box">Biểu đồ + Cảnh báo</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Sidebar trái + Topbar tìm kiếm</li>
+            <li>4 thẻ KPI (Tổng CS, An toàn, Quá hạn, TB)</li>
+            <li>Biểu đồ theo tháng + Donut NĐ 136/50</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-03, S-04, S-07, S-09</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-03</span><span class="sc-type">Web Table</span></div>
+          <div class="sc-title">Phê duyệt Kế hoạch Kiểm tra</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Bảng kế hoạch chờ duyệt</div><div class="skel-box">Modal Duyệt / Từ chối</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Bảng danh sách kế hoạch (Mã KH, Địa bàn)</li>
+            <li>Nút [Phê duyệt] / [Yêu cầu bổ sung]</li>
+            <li>Modal nhập lý do từ chối</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-02 / S-09 (Kế hoạch)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TV2 -->
+    <div class="lane">
+      <div class="lane-head">
+        <div class="lane-title">THÀNH VIÊN 2 — Quản lý Hồ sơ Cơ sở & Thiết bị PCCC</div>
+        <div class="lane-role">3 màn hình</div>
+      </div>
+      <div class="screens-row">
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-04</span><span class="sc-type">Web List</span></div>
+          <div class="sc-title">Danh bạ Hồ sơ Cơ sở (NĐ 136/50)</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Search + Filter + Nút Thêm/Excel</div><div class="skel-box">Bảng danh sách + Phân trang</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Thanh tìm kiếm + Lọc Phụ lục II, III, IV</li>
+            <li>Nút [+ Thêm cơ sở] & [Nhập Excel .xlsx]</li>
+            <li>Bảng cơ sở + Badge trạng thái an toàn</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-05 (Form) / S-06 (Chi tiết)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-05</span><span class="sc-type">Web Form</span></div>
+          <div class="sc-title">Form Thêm/Sửa & Modal Import Excel</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Input Thông tin + Check trùng MST</div><div class="skel-box">Preview lỗi từng dòng Excel</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Input Tên, MST (validate trùng), Diện tích</li>
+            <li>Nút [Chọn tọa độ trên bản đồ]</li>
+            <li>Modal Upload .xlsx + Bảng báo lỗi dòng</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-04 / S-08 (Chọn GIS)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-06</span><span class="sc-type">Web Detail</span></div>
+          <div class="sc-title">Chi tiết Cơ sở & Thiết bị (TT 149)</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Thông tin pháp lý NĐ 50</div><div class="skel-box">Tab Thiết bị (Cảnh báo 30N)</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Hồ sơ pháp lý + Tọa độ WGS84</li>
+            <li>Danh mục Bình chữa cháy, Sprinkler, Bơm</li>
+            <li>Cảnh báo thiết bị hết hạn trong 30 ngày</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-07 (GIS) / S-10 (Phúc tra)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TV3 -->
+    <div class="lane">
+      <div class="lane-head">
+        <div class="lane-title">THÀNH VIÊN 3 — Bản đồ số GIS (PostGIS + OpenStreetMap)</div>
+        <div class="lane-role">2 màn hình</div>
+      </div>
+      <div class="screens-row">
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-07</span><span class="sc-type">Web Map</span></div>
+          <div class="sc-title">Bản đồ số GIS Toàn cảnh</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Panel Lọc trái + Bản đồ OSM + Pins/Cluster + Popup</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Panel lọc Địa bàn, Phụ lục, Trạng thái</li>
+            <li>Bản đồ OSM: Marker màu, Cụm Cluster, Trụ nước</li>
+            <li>Popup thông tin nhanh khi click vào điểm</li>
+          </ul>
+          <div class="nav-box">Điều hướng → Popup bấm sang S-06 (Chi tiết)</div>
+        </div>
+        <div class="connector">↔</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-08</span><span class="sc-type">Web Map Modal</span></div>
+          <div class="sc-title">Chọn Tọa độ Cơ sở trên Bản đồ</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-main"><div class="skel-box">Bản đồ Pick Điểm (Ghim kéo thả)</div><div class="skel-box">Ô Lat / Long + Nút Xác nhận</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Khung bản đồ tương tác chọn điểm</li>
+            <li>Ô hiển thị Kinh độ / Vĩ độ (SRID 4326)</li>
+            <li>Nút [Xác nhận tọa độ] / [Hủy]</li>
+          </ul>
+          <div class="nav-box">Điều hướng → Trả tọa độ về S-05</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TV4 -->
+    <div class="lane">
+      <div class="lane-head">
+        <div class="lane-title">THÀNH VIÊN 4 — Kế hoạch Kiểm tra & Xử lý Vi phạm</div>
+        <div class="lane-role">2 màn hình</div>
+      </div>
+      <div class="screens-row">
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-09</span><span class="sc-type">Web Form</span></div>
+          <div class="sc-title">Lập Kế hoạch & Phân công Cán bộ</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Chọn đợt (6T/1N) + Chọn cơ sở</div><div class="skel-box">Gán Cán bộ + Trình duyệt</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Chọn loại kiểm tra (Định kỳ 6T/1N, Đột xuất)</li>
+            <li>Multi-select cơ sở + Phân công Inspector</li>
+            <li>Nút [Trình Lãnh đạo phê duyệt]</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-03 (Chờ Lãnh đạo duyệt)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-10</span><span class="sc-type">Web Table</span></div>
+          <div class="sc-title">Theo dõi Vi phạm & Phúc tra (15N)</div>
+          <div class="skel">
+            <div class="skel-bar"></div>
+            <div class="skel-body"><div class="skel-side"></div><div class="skel-main"><div class="skel-box">Bảng vi phạm + Đếm ngược 15N</div><div class="skel-box">Modal Ghi nhận tái kiểm tra</div></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Bảng cơ sở vi phạm + Cột hạn khắc phục</li>
+            <li>Nút [Giao phúc tra] / [Ghi nhận kết quả]</li>
+            <li>Link xem PDF Biên bản Mẫu PC10</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-06 / S-11 (Giao Mobile)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TV5 -->
+    <div class="lane">
+      <div class="lane-head">
+        <div class="lane-title">THÀNH VIÊN 5 — Mobile Cán bộ Kiểm tra (Offline-First)</div>
+        <div class="lane-role">3 màn hình</div>
+      </div>
+      <div class="screens-row">
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-11</span><span class="sc-type">Mobile</span></div>
+          <div class="sc-title">Lịch Kiểm tra & Đồng bộ Offline</div>
+          <div class="skel">
+            <div class="skel-mobile"><div class="skel-bar"></div><div class="m-block"></div><div class="m-block"></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Banner trạng thái Mạng / Offline-First</li>
+            <li>Danh sách cơ sở được giao hôm nay</li>
+            <li>Nút [Tải dữ liệu Offline] / [Bắt đầu]</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-12 (Checklist)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-12</span><span class="sc-type">Mobile Form</span></div>
+          <div class="sc-title">Checklist 24 Tiêu chí & Chụp ảnh</div>
+          <div class="skel">
+            <div class="skel-mobile"><div class="skel-bar"></div><div class="m-block"></div><div class="m-block"></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Thanh tiến độ (x/24 tiêu chí)</li>
+            <li>Toggle [Đạt / Không đạt / N/A] + Ghi chú</li>
+            <li>Nút Chụp ảnh (nén &lt; 1MB) + [Lưu nháp]</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-13 (Xuất PC10)</div>
+        </div>
+        <div class="connector">→</div>
+        <div class="screen-card">
+          <div class="sc-top"><span class="sc-id">S-13</span><span class="sc-type">Mobile Doc</span></div>
+          <div class="sc-title">Xem trước & Xuất PDF Mẫu PC10 (QR)</div>
+          <div class="skel">
+            <div class="skel-mobile"><div class="skel-bar"></div><div class="m-block"></div><div class="m-block"></div></div>
+          </div>
+          <div class="comp-label">Thành phần UI</div>
+          <ul class="comp-list">
+            <li>Khung xem trước Biên bản Mẫu PC10</li>
+            <li>Mã QR xác thực điện tử</li>
+            <li>Nút [Xuất PDF] &amp; [Đồng bộ lên Server]</li>
+          </ul>
+          <div class="nav-box">Điều hướng → S-11 (Hoàn tất)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

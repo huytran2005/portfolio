@@ -12,7 +12,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 // Scrollspy for sticky header nav
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-const spySections = ["about", "projects", "stack", "faq"]
+const spySections = ["about", "projects", "stack", "certificates"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -124,7 +124,7 @@ const observer = new IntersectionObserver(
       observer.unobserve(entry.target);
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.04 }
 );
 
 revealEls.forEach((el) => observer.observe(el));
@@ -133,6 +133,7 @@ revealEls.forEach((el) => observer.observe(el));
 const hangerCards = Array.from(document.querySelectorAll(".hanger-card"));
 const counterEl = document.getElementById("carousel-counter");
 const progressBarEl = document.getElementById("hanger-progress-bar");
+const hangerControls = document.querySelector(".hanger-controls");
 const prevBtn = document.getElementById("prev-project");
 const nextBtn = document.getElementById("next-project");
 
@@ -147,40 +148,56 @@ function setActiveProject(index) {
   });
 
   if (counterEl) {
-    counterEl.textContent = `0${activeProject + 1}/0${hangerCards.length}`;
+    const current = String(activeProject + 1).padStart(2, "0");
+    const total = String(hangerCards.length).padStart(2, "0");
+    counterEl.textContent = `${current}/${total}`;
   }
   if (progressBarEl) {
     progressBarEl.style.width = `${((activeProject + 1) / hangerCards.length) * 100}%`;
   }
 }
 
-hangerCards.forEach((card, i) => {
-  card.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    setActiveProject(i);
+if (hangerControls) {
+  hangerControls.hidden = hangerCards.length <= 1;
+}
+setActiveProject(0);
+
+if (hangerCards.length === 1) {
+  const singleCard = hangerCards[0];
+  singleCard.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    if (window.getSelection && window.getSelection().toString()) return;
+    openProjectModal(singleCard.dataset.projectId);
   });
-});
+} else if (hangerCards.length > 1) {
+  hangerCards.forEach((card, i) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      setActiveProject(i);
+    });
+  });
 
-if (prevBtn) {
-  prevBtn.addEventListener("click", () => setActiveProject(activeProject - 1));
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => setActiveProject(activeProject - 1));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => setActiveProject(activeProject + 1));
+  }
 }
-if (nextBtn) {
-  nextBtn.addEventListener("click", () => setActiveProject(activeProject + 1));
-}
 
-// 5. Horizontal-Expanding FAQ Accordion
-const faqRows = document.querySelectorAll(".faq-row");
+// 5. Horizontal-Expanding Certificates Accordion
+const certRows = document.querySelectorAll(".cert-row");
 
-faqRows.forEach((row) => {
-  const cards = Array.from(row.querySelectorAll(".faq-card"));
+certRows.forEach((row) => {
+  const cards = Array.from(row.querySelectorAll(".cert-card"));
   cards.forEach((card) => {
-    const toggleBtn = card.querySelector(".faq-toggle");
+    const toggleBtn = card.querySelector(".cert-toggle");
 
     const toggleCard = () => {
       const wasOpen = card.classList.contains("is-open");
       cards.forEach((c) => {
         c.classList.remove("is-open");
-        const btn = c.querySelector(".faq-toggle");
+        const btn = c.querySelector(".cert-toggle");
         if (btn) btn.textContent = "+";
       });
 
@@ -190,14 +207,58 @@ faqRows.forEach((row) => {
       }
     };
 
-    card.addEventListener("click", toggleCard);
+    card.addEventListener("click", (e) => {
+      const certLink = e.target.closest(".cert-link");
+      if (certLink) {
+        e.stopPropagation();
+        if (certLink.getAttribute("href") === "#") {
+          e.preventDefault();
+        }
+        return;
+      }
+      toggleCard();
+    });
+
     card.addEventListener("keydown", (e) => {
+      if (e.target.closest("a")) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         toggleCard();
       }
     });
   });
+});
+
+// 5b. Certificate Badge Loading State & Smooth Reveal
+document.querySelectorAll(".cert-visual").forEach((visual) => {
+  const img = visual.querySelector(".cert-badge-img");
+  if (!img) {
+    visual.classList.remove("is-loading");
+    visual.classList.add("is-loaded");
+    return;
+  }
+
+  const markLoaded = () => {
+    visual.classList.remove("is-loading", "is-error");
+    visual.classList.add("is-loaded");
+  };
+
+  const markError = () => {
+    visual.classList.remove("is-loading", "is-loaded");
+    visual.classList.add("is-error");
+  };
+
+  if (img.complete) {
+    if (img.naturalWidth > 0) {
+      requestAnimationFrame(markLoaded);
+    } else {
+      markError();
+    }
+  } else {
+    visual.classList.add("is-loading");
+    img.addEventListener("load", markLoaded, { once: true });
+    img.addEventListener("error", markError, { once: true });
+  }
 });
 
 // 7. Projects Data & Detail Modal (Weekly Progress & Challenges)
@@ -211,10 +272,197 @@ const modalTags = document.getElementById("modal-project-tags");
 const modalLink = document.getElementById("modal-project-link");
 const modalTimeline = document.getElementById("modal-timeline");
 
+const DEFAULT_PROJECTS = [
+  {
+    id: "project-01",
+    num: "01",
+    badge: "HKDN · FULLSTACK + GIS",
+    title: "Hệ thống Quản lý Cơ sở PCCC (G1.8)",
+    summary:
+      "Dự án Học kỳ Doanh nghiệp (UTH × Gtel OTS · Nhóm G1.8, vai trò Team Leader). Hệ thống số hóa hồ sơ cơ sở PCCC theo Nghị định 136/2020 & 50/2024, tích hợp bản đồ số GIS (PostGIS + Leaflet), quy trình lập & phê duyệt kế hoạch, kiểm tra thực địa Offline-First (24 tiêu chí) và xuất biên bản Mẫu PC10 kèm mã QR.",
+    tags: "React, TypeScript, Spring Boot, PostGIS, Leaflet, Docker",
+    link: "https://github.com/huytran2005",
+    weeks: [
+      {
+        week: "WEEK 01",
+        date: "2026-11-08",
+        work: "Tiếp nhận định hướng Học kỳ Doanh nghiệp (UTH × Gtel OTS), xác nhận nhóm G1.8 gồm 5 thành viên, đảm nhận vai trò Team Leader và thiết lập quy trình báo cáo tiến độ với Mentor và Giảng viên đầu mối.",
+        challenges:
+          "Nắm bắt nhanh quy trình nghiệp vụ PCCC (Nghị định 136/2020, 50/2024, Thông tư 149/2020) và chuẩn hóa quy tắc quản lý minh chứng, bảo mật tài liệu theo yêu cầu chương trình.",
+        image: "",
+        files: [
+          {
+            name: "Quy trình phối hợp & theo dõi HKDN",
+            url: "files/g1-8/Quy_trinh_HKDN.pdf",
+            type: "PDF",
+          },
+          {
+            name: "Hướng dẫn thực hiện HKDN (UTH)",
+            url: "files/g1-8/Huong_dan_thuc_hien_HKDN.pdf",
+            type: "PDF",
+          },
+        ],
+      },
+      {
+        week: "WEEK 02",
+        date: "2026-11-15",
+        work: "Hoàn thiện tài liệu URD (User Requirements), Feature Specification (19 nhóm tính năng FT-01..FT-19), chốt Scope Matrix Baseline và đề xuất kiến trúc React/TypeScript + Spring Boot 3 + PostgreSQL/PostGIS + Docker.",
+        challenges:
+          "Kiểm soát Scope Creep trong khung thời gian HKDN 18 tuần — thống nhất với Mentor cắt bỏ các module AI/CV nặng, cảm biến IoT phần cứng và cổng Kho bạc để tập trung 100% vào dữ liệu số và GIS ổn định.",
+        image: "",
+        files: [
+          {
+            name: "01 · User Requirements (URD)",
+            url: "files/g1-8/01_User_Requirements_Business_Understanding.docm",
+            type: "DOCM",
+          },
+          {
+            name: "02 · Features, Scope & Tech Solution",
+            url: "files/g1-8/02_Features_Scope_EdgeCases_TechSolution.docm",
+            type: "DOCM",
+          },
+          {
+            name: "Scope Matrix Baseline (G1.8)",
+            url: "files/g1-8/Scope_Matrix_G1.8.docm",
+            type: "DOCM",
+          },
+        ],
+      },
+      {
+        week: "WEEK 03",
+        date: "2026-11-22",
+        work: "Chuẩn hóa Actor Catalog (5 Actors: Authenticated User, Admin, Leader, Inspector, System Scheduler) và đặc tả 27 Use Cases phủ trọn 7 phân hệ từ quản trị RBAC, lập lịch kiểm tra đến theo dõi vi phạm và phúc tra 15 ngày.",
+        challenges:
+          "Xử lý các tình huống biên thực tế (Edge Cases) như mất sóng tầng hầm bằng cơ chế Offline-First lưu nháp cục bộ, nén ảnh minh chứng < 1MB phía Client và tự động dời hạn khắc phục nếu trùng ngày nghỉ lễ.",
+        image: "",
+        files: [
+          {
+            name: "Actor Catalog & 27 Use Cases (G1.8)",
+            url: "files/g1-8/Usecase-HKDN.docm",
+            type: "DOCM",
+          },
+        ],
+      },
+      {
+        week: "WEEK 04",
+        date: "2026-11-29",
+        work: "Thiết kế User Flow tổng quan và bộ 13 Low-Fi Wireframe (S-01 đến S-13) phân công cho 5 thành viên: từ Auth RBAC, Dashboard Lãnh đạo, Hồ sơ cơ sở NĐ 136/50, Bản đồ GIS đến Mobile Offline-First và xuất PDF Mẫu PC10.",
+        challenges:
+          "Đồng bộ luồng điều hướng giữa Web Admin Portal và Mobile Inspector View; xử lý bài toán nhiều hộ kinh doanh chung một tòa nhà/tọa độ bằng thiết kế Cụm cơ sở (Sub-facilities) và Marker Clustering trên bản đồ.",
+        image: "",
+        files: [
+          {
+            name: "User Flow & Low-Fi Wireframe (13 màn hình)",
+            url: "files/g1-8/Wireframe_UserFlow_G1.8.html",
+            type: "HTML",
+          },
+        ],
+      },
+    ],
+  },
+];
+
 let projectsMap = new Map();
 
+function seedProjectsMap(list, replaceExisting = false) {
+  if (!Array.isArray(list)) return;
+  if (replaceExisting) {
+    projectsMap.clear();
+  }
+  list.forEach((proj) => {
+    if (proj && proj.id) projectsMap.set(proj.id, proj);
+  });
+}
+
+seedProjectsMap(DEFAULT_PROJECTS);
+
+const PREVIEWABLE_FILE_TYPES = new Set([
+  "PDF",
+  "HTML",
+  "HTM",
+  "PNG",
+  "JPG",
+  "JPEG",
+  "WEBP",
+  "SVG",
+  "TXT",
+]);
+
+/** Build the attached files list for a weekly progress entry, or null if none exist. */
+function createWeekFilesSection(files) {
+  const validFiles = Array.isArray(files) ? files.filter((f) => f && f.url) : [];
+  if (validFiles.length === 0) return null;
+
+  const filesWrap = document.createElement("div");
+  filesWrap.className = "week-files";
+
+  const filesLabel = document.createElement("div");
+  filesLabel.className = "week-field-label";
+  filesLabel.textContent = "Tài liệu / File đính kèm";
+
+  const filesList = document.createElement("div");
+  filesList.className = "week-file-list";
+
+  validFiles.forEach((f) => {
+    const safeUrl = String(f.url).trim();
+    if (!safeUrl || /^javascript:/i.test(safeUrl)) return;
+
+    const ext = String(f.type || safeUrl.split(".").pop().split("?")[0] || "FILE").toUpperCase();
+    const isExternal = /^https?:\/\//i.test(safeUrl);
+    const isDownload = !isExternal && !PREVIEWABLE_FILE_TYPES.has(ext);
+
+    const item = document.createElement("a");
+    item.className = "week-file-chip";
+    item.href = safeUrl;
+    item.target = "_blank";
+    item.rel = "noopener noreferrer";
+    if (isDownload) {
+      item.setAttribute("download", "");
+    }
+
+    const badge = document.createElement("span");
+    badge.className = "week-file-type";
+    badge.textContent = ext;
+
+    const name = document.createElement("span");
+    name.className = "week-file-name";
+    name.textContent = f.name || safeUrl.split("/").pop();
+
+    const arrow = document.createElement("span");
+    arrow.className = "week-file-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = isDownload ? "↓" : "↗";
+
+    item.append(badge, name, arrow);
+    filesList.appendChild(item);
+  });
+
+  if (filesList.children.length === 0) return null;
+  filesWrap.append(filesLabel, filesList);
+  return filesWrap;
+}
+
+function getProjectFromDom(projectId) {
+  const card = Array.from(document.querySelectorAll(".hanger-card")).find(
+    (el) => el.dataset.projectId === projectId
+  );
+  if (!card) return null;
+  return {
+    id: projectId,
+    num: card.querySelector(".hanger-num")?.textContent?.trim() || "01",
+    badge: card.querySelector(".hanger-badge")?.textContent?.trim() || "PROJECT",
+    title: card.querySelector("h3")?.textContent?.trim() || "Project",
+    summary: card.querySelector("p")?.textContent?.trim() || "",
+    tags: Array.from(card.querySelectorAll(".hanger-tags span"))
+      .map((s) => s.textContent.trim())
+      .join(", "),
+    link: "https://github.com/huytran2005",
+    weeks: [],
+  };
+}
+
 function openProjectModal(projectId) {
-  const project = projectsMap.get(projectId);
+  const project = projectsMap.get(projectId) || getProjectFromDom(projectId);
   if (!project || !projectModal) return;
 
   modalNum.textContent = project.num || "01";
@@ -295,6 +543,11 @@ function openProjectModal(projectId) {
         content.appendChild(img);
       }
 
+      const filesSection = createWeekFilesSection(w.files);
+      if (filesSection) {
+        content.appendChild(filesSection);
+      }
+
       block.append(meta, content);
       modalTimeline.appendChild(block);
     });
@@ -332,11 +585,11 @@ async function loadProjectsData() {
     if (!res.ok) return;
     const data = await res.json();
     const list = Array.isArray(data.projects) ? data.projects : [];
-    list.forEach((proj) => {
-      if (proj.id) projectsMap.set(proj.id, proj);
-    });
+    if (list.length > 0) {
+      seedProjectsMap(list, true);
+    }
   } catch {
-    // Keep static card markup if offline
+    // Keep pre-seeded fallback projects when opened via file:// or offline
   }
 }
 

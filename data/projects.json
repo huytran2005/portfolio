@@ -3,79 +3,82 @@
     {
       "id": "project-01",
       "num": "01",
-      "badge": "UI/UX + FRONTEND",
-      "title": "Project Title 01",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
-      "tags": "HTML5, CSS Grid, JavaScript",
+      "badge": "HKDN · FULLSTACK + GIS",
+      "title": "Hệ thống Quản lý Cơ sở PCCC (G1.8)",
+      "summary": "Dự án Học kỳ Doanh nghiệp (UTH × Gtel OTS · Nhóm G1.8, vai trò Team Leader). Hệ thống số hóa hồ sơ cơ sở PCCC theo Nghị định 136/2020 & 50/2024, tích hợp bản đồ số GIS (PostGIS + Leaflet), quy trình lập & phê duyệt kế hoạch, kiểm tra thực địa Offline-First (24 tiêu chí) và xuất biên bản Mẫu PC10 kèm mã QR.",
+      "tags": "React, TypeScript, Spring Boot, PostGIS, Leaflet, Docker",
       "link": "https://github.com/huytran2005",
       "weeks": [
         {
-          "week": "WEEK 02",
-          "date": "2026-11-30",
-          "work": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam.",
-          "challenges": "Sed do eiusmod tempor incididunt — quis nostrud exercitation ullamco laboris.",
-          "image": ""
+          "week": "WEEK 01",
+          "date": "2026-11-08",
+          "work": "Tiếp nhận định hướng Học kỳ Doanh nghiệp (UTH × Gtel OTS), xác nhận nhóm G1.8 gồm 5 thành viên, đảm nhận vai trò Team Leader và thiết lập quy trình báo cáo tiến độ với Mentor và Giảng viên đầu mối.",
+          "challenges": "Nắm bắt nhanh quy trình nghiệp vụ PCCC (Nghị định 136/2020, 50/2024, Thông tư 149/2020) và chuẩn hóa quy tắc quản lý minh chứng, bảo mật tài liệu theo yêu cầu chương trình.",
+          "image": "",
+          "files": [
+            {
+              "name": "Quy trình phối hợp & theo dõi HKDN",
+              "url": "files/g1-8/Quy_trinh_HKDN.pdf",
+              "type": "PDF"
+            },
+            {
+              "name": "Hướng dẫn thực hiện HKDN (UTH)",
+              "url": "files/g1-8/Huong_dan_thuc_hien_HKDN.pdf",
+              "type": "PDF"
+            }
+          ]
         },
         {
-          "week": "WEEK 01",
-          "date": "2026-11-23",
-          "work": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
-          "challenges": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.",
-          "image": ""
-        }
-      ]
-    },
-    {
-      "id": "project-02",
-      "num": "02",
-      "badge": "FULLSTACK WEB",
-      "title": "Project Title 02",
-      "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
-      "tags": "React, TypeScript, Node.js",
-      "link": "https://github.com/huytran2005",
-      "weeks": [
+          "week": "WEEK 02",
+          "date": "2026-11-15",
+          "work": "Hoàn thiện tài liệu URD (User Requirements), Feature Specification (19 nhóm tính năng FT-01..FT-19), chốt Scope Matrix Baseline và đề xuất kiến trúc React/TypeScript + Spring Boot 3 + PostgreSQL/PostGIS + Docker.",
+          "challenges": "Kiểm soát Scope Creep trong khung thời gian HKDN 18 tuần — thống nhất với Mentor cắt bỏ các module AI/CV nặng, cảm biến IoT phần cứng và cổng Kho bạc để tập trung 100% vào dữ liệu số và GIS ổn định.",
+          "image": "",
+          "files": [
+            {
+              "name": "01 · User Requirements (URD)",
+              "url": "files/g1-8/01_User_Requirements_Business_Understanding.docm",
+              "type": "DOCM"
+            },
+            {
+              "name": "02 · Features, Scope & Tech Solution",
+              "url": "files/g1-8/02_Features_Scope_EdgeCases_TechSolution.docm",
+              "type": "DOCM"
+            },
+            {
+              "name": "Scope Matrix Baseline (G1.8)",
+              "url": "files/g1-8/Scope_Matrix_G1.8.docm",
+              "type": "DOCM"
+            }
+          ]
+        },
         {
-          "week": "WEEK 01",
-          "date": "2026-11-25",
-          "work": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-          "challenges": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.",
-          "image": ""
-        }
-      ]
-    },
-    {
-      "id": "project-03",
-      "num": "03",
-      "badge": "COMPUTER VISION",
-      "title": "Project Title 03",
-      "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "tags": "Python, OpenCV, Vision",
-      "link": "https://github.com/huytran2005",
-      "weeks": [
+          "week": "WEEK 03",
+          "date": "2026-11-22",
+          "work": "Chuẩn hóa Actor Catalog (5 Actors: Authenticated User, Admin, Leader, Inspector, System Scheduler) và đặc tả 27 Use Cases phủ trọn 7 phân hệ từ quản trị RBAC, lập lịch kiểm tra đến theo dõi vi phạm và phúc tra 15 ngày.",
+          "challenges": "Xử lý các tình huống biên thực tế (Edge Cases) như mất sóng tầng hầm bằng cơ chế Offline-First lưu nháp cục bộ, nén ảnh minh chứng < 1MB phía Client và tự động dời hạn khắc phục nếu trùng ngày nghỉ lễ.",
+          "image": "",
+          "files": [
+            {
+              "name": "Actor Catalog & 27 Use Cases (G1.8)",
+              "url": "files/g1-8/Usecase-HKDN.docm",
+              "type": "DOCM"
+            }
+          ]
+        },
         {
-          "week": "WEEK 01",
-          "date": "2026-11-20",
-          "work": "Sed ut perspiciatis unde omnis iste natus error sit voluptatem.",
-          "challenges": "Accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae.",
-          "image": ""
-        }
-      ]
-    },
-    {
-      "id": "project-04",
-      "num": "04",
-      "badge": "DESIGN SYSTEM",
-      "title": "Project Title 04",
-      "summary": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.",
-      "tags": "Figma, Tokens, CSS3",
-      "link": "https://github.com/huytran2005",
-      "weeks": [
-        {
-          "week": "WEEK 01",
-          "date": "2026-11-18",
-          "work": "Quis autem vel eum iure reprehenderit qui in ea voluptate velit.",
-          "challenges": "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis.",
-          "image": ""
+          "week": "WEEK 04",
+          "date": "2026-11-29",
+          "work": "Thiết kế User Flow tổng quan và bộ 13 Low-Fi Wireframe (S-01 đến S-13) phân công cho 5 thành viên: từ Auth RBAC, Dashboard Lãnh đạo, Hồ sơ cơ sở NĐ 136/50, Bản đồ GIS đến Mobile Offline-First và xuất PDF Mẫu PC10.",
+          "challenges": "Đồng bộ luồng điều hướng giữa Web Admin Portal và Mobile Inspector View; xử lý bài toán nhiều hộ kinh doanh chung một tòa nhà/tọa độ bằng thiết kế Cụm cơ sở (Sub-facilities) và Marker Clustering trên bản đồ.",
+          "image": "",
+          "files": [
+            {
+              "name": "User Flow & Low-Fi Wireframe (13 màn hình)",
+              "url": "files/g1-8/Wireframe_UserFlow_G1.8.html",
+              "type": "HTML"
+            }
+          ]
         }
       ]
     }

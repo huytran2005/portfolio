@@ -64,3 +64,19 @@ content:
               - name: image
                 label: Optional Image
                 type: image
+              - name: files
+                label: Attached Files
+                type: object
+                list: true
+                fields:
+                  - name: name
+                    label: Display Name
+                    type: string
+                    required: true
+                  - name: url
+                    label: File Path or URL
+                    type: string
+                    required: true
+                  - name: type
+                    label: File Type (e.g. PDF, HTML, DOCM)
+                    type: string
