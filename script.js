@@ -40,7 +40,7 @@ const liveTimeEl = document.getElementById("live-time");
 function updateClock() {
   if (!liveTimeEl) return;
   const now = new Date();
-  liveTimeEl.textContent = now.toLocaleTimeString("vi-VN", {
+  liveTimeEl.textContent = now.toLocaleTimeString("en-GB", {
     timeZone: "Asia/Ho_Chi_Minh",
     hour12: false,
     hour: "2-digit",
@@ -59,7 +59,7 @@ function bindCopyButton(btn, labelEl, defaultText) {
     const email = btn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      labelEl.textContent = "Đã copy!";
+      labelEl.textContent = "Copied!";
       setTimeout(() => {
         labelEl.textContent = defaultText;
       }, 1800);
@@ -277,27 +277,27 @@ const DEFAULT_PROJECTS = [
     id: "project-01",
     num: "01",
     badge: "HKDN · TEAM LEAD · W4/18",
-    title: "Hệ thống Quản lý Cơ sở PCCC (G1.8)",
+    title: "Fire Safety Facility Management System (G1.8)",
     summary:
-      "Đồ án Học kỳ Doanh nghiệp (UTH × Gtel OTS · Nhóm G1.8 gồm 5 thành viên, mình giữ vai trò Team Leader). Hiện đang ở tuần 4/18: đã hoàn tất phân tích nghiệp vụ (URD), chốt Scope Baseline, đặc tả 27 Use Cases và thiết kế User Flow 13 màn hình cho bài toán quản lý cơ sở PCCC trước khi bước vào giai đoạn lập trình.",
+      "Enterprise Semester Project (UTH × Gtel OTS · 5-member team G1.8, Team Leader). Currently at Week 4/18: completed business requirements (URD), Scope Baseline, 27 Use Cases, and 13-screen User Flow & Low-Fi Wireframes for fire safety facility inspection management ahead of implementation.",
     tags: "Team Lead, BA / URD, Wireframe, React · TS, Spring Boot · PostGIS",
     link: "https://github.com/huytran2005",
     weeks: [
       {
         week: "WEEK 01",
         date: "2026-11-08",
-        work: "Tiếp nhận định hướng Học kỳ Doanh nghiệp (UTH × Gtel OTS), xác nhận nhóm G1.8 gồm 5 thành viên, đảm nhận vai trò Team Leader và thiết lập quy trình báo cáo tiến độ với Mentor và Giảng viên đầu mối.",
+        work: "Joined the Enterprise Semester program (UTH × Gtel OTS), confirmed the 5-member G1.8 team, took on the Team Leader role, and set up weekly progress reporting with the Industry Mentor and Faculty Coordinator.",
         challenges:
-          "Nắm bắt nhanh quy trình nghiệp vụ PCCC (Nghị định 136/2020, 50/2024, Thông tư 149/2020) và chuẩn hóa quy tắc quản lý minh chứng, bảo mật tài liệu theo yêu cầu chương trình.",
+          "Quickly ramped up on fire safety inspection workflows (Decree 136/2020, 50/2024, Circular 149/2020) and standardized evidence tracking and document security rules.",
         image: "",
         files: [
           {
-            name: "Quy trình phối hợp & theo dõi HKDN",
+            name: "HKDN Coordination & Tracking Process (VI)",
             url: "files/g1-8/Quy_trinh_HKDN.pdf",
             type: "PDF",
           },
           {
-            name: "Hướng dẫn thực hiện HKDN (UTH)",
+            name: "HKDN Implementation Guide · UTH (VI)",
             url: "files/g1-8/Huong_dan_thuc_hien_HKDN.pdf",
             type: "PDF",
           },
@@ -306,9 +306,9 @@ const DEFAULT_PROJECTS = [
       {
         week: "WEEK 02",
         date: "2026-11-15",
-        work: "Hoàn thiện tài liệu URD (User Requirements), Feature Specification (19 nhóm tính năng FT-01..FT-19), chốt Scope Matrix Baseline và đề xuất kiến trúc React/TypeScript + Spring Boot 3 + PostgreSQL/PostGIS + Docker.",
+        work: "Completed User Requirements (URD), Feature Specification (19 modules FT-01..FT-19), finalized the Scope Matrix Baseline, and proposed a React/TypeScript + Spring Boot 3 + PostgreSQL/PostGIS + Docker architecture.",
         challenges:
-          "Kiểm soát Scope Creep trong khung thời gian HKDN 18 tuần — thống nhất với Mentor cắt bỏ các module AI/CV nặng, cảm biến IoT phần cứng và cổng Kho bạc để tập trung 100% vào dữ liệu số và GIS ổn định.",
+          "Prevented scope creep within the 18-week timeline — aligned with Mentor to drop heavy AI/CV modules, IoT hardware, and payment gateway integrations to focus 100% on core data digitization and GIS.",
         image: "",
         files: [
           {
@@ -331,9 +331,9 @@ const DEFAULT_PROJECTS = [
       {
         week: "WEEK 03",
         date: "2026-11-22",
-        work: "Chuẩn hóa Actor Catalog (5 Actors: Authenticated User, Admin, Leader, Inspector, System Scheduler) và đặc tả 27 Use Cases phủ trọn 7 phân hệ từ quản trị RBAC, lập lịch kiểm tra đến theo dõi vi phạm và phúc tra 15 ngày.",
+        work: "Standardized the Actor Catalog (5 Actors: Authenticated User, Admin, Leader, Inspector, System Scheduler) and 27 Use Cases across all 7 modules, covering RBAC, scheduling, violation tracking, and 15-day follow-up inspections.",
         challenges:
-          "Xử lý các tình huống biên thực tế (Edge Cases) như mất sóng tầng hầm bằng cơ chế Offline-First lưu nháp cục bộ, nén ảnh minh chứng < 1MB phía Client và tự động dời hạn khắc phục nếu trùng ngày nghỉ lễ.",
+          "Designed edge-case handling for basement dead zones via Offline-First local draft storage, client-side photo compression (< 1MB), and automatic remediation deadline shifts across public holidays.",
         image: "",
         files: [
           {
@@ -346,13 +346,13 @@ const DEFAULT_PROJECTS = [
       {
         week: "WEEK 04",
         date: "2026-11-29",
-        work: "Thiết kế User Flow tổng quan và bộ 13 Low-Fi Wireframe (S-01 đến S-13) phân công cho 5 thành viên: từ Auth RBAC, Dashboard Lãnh đạo, Hồ sơ cơ sở NĐ 136/50, Bản đồ GIS đến Mobile Offline-First và xuất PDF Mẫu PC10.",
+        work: "Designed the overall User Flow and 13 Low-Fi Wireframes (S-01 to S-13) split across 5 team members: Auth RBAC, Leader Dashboard, Facility Records, GIS Map, Offline Mobile Checklist, and PC10 PDF QR export.",
         challenges:
-          "Đồng bộ luồng điều hướng giữa Web Admin Portal và Mobile Inspector View; xử lý bài toán nhiều hộ kinh doanh chung một tòa nhà/tọa độ bằng thiết kế Cụm cơ sở (Sub-facilities) và Marker Clustering trên bản đồ.",
+          "Aligned navigation between the Web Admin Portal and Mobile Inspector View; resolved multi-tenant buildings sharing one GPS point using Sub-facilities modeling and GIS Marker Clustering.",
         image: "",
         files: [
           {
-            name: "User Flow & Low-Fi Wireframe (13 màn hình)",
+            name: "User Flow & Low-Fi Wireframes (13 Screens)",
             url: "files/g1-8/Wireframe_UserFlow_G1.8.html",
             type: "HTML",
           },
@@ -398,7 +398,7 @@ function createWeekFilesSection(files) {
 
   const filesLabel = document.createElement("div");
   filesLabel.className = "week-field-label";
-  filesLabel.textContent = "Tài liệu / File đính kèm";
+  filesLabel.textContent = "Deliverables & Attached Files";
 
   const filesList = document.createElement("div");
   filesList.className = "week-file-list";
@@ -491,7 +491,7 @@ function openProjectModal(projectId) {
   if (weeks.length === 0) {
     const empty = document.createElement("div");
     empty.className = "week-block";
-    empty.textContent = "Chưa có nhật ký tuần nào cho dự án này.";
+    empty.textContent = "No weekly progress logs recorded for this project yet.";
     modalTimeline.appendChild(empty);
   } else {
     weeks.forEach((w) => {
@@ -517,7 +517,7 @@ function openProjectModal(projectId) {
       const workWrap = document.createElement("div");
       const workLabel = document.createElement("div");
       workLabel.className = "week-field-label";
-      workLabel.textContent = "Công việc đã làm";
+      workLabel.textContent = "Work Completed";
       const workText = document.createElement("p");
       workText.textContent = w.work || "";
       workWrap.append(workLabel, workText);
@@ -528,7 +528,7 @@ function openProjectModal(projectId) {
         chalBox.className = "week-challenge-box";
         const chalLabel = document.createElement("div");
         chalLabel.className = "week-field-label";
-        chalLabel.textContent = "Khó khăn & Cách xử lý";
+        chalLabel.textContent = "Challenges & Solutions";
         const chalText = document.createElement("p");
         chalText.textContent = w.challenges;
         chalBox.append(chalLabel, chalText);
