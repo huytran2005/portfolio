@@ -3,10 +3,10 @@
     {
       "id": "project-01",
       "num": "01",
-      "badge": "HKDN · FULLSTACK + GIS",
+      "badge": "HKDN · TEAM LEAD · W4/18",
       "title": "Hệ thống Quản lý Cơ sở PCCC (G1.8)",
-      "summary": "Dự án Học kỳ Doanh nghiệp (UTH × Gtel OTS · Nhóm G1.8, vai trò Team Leader). Hệ thống số hóa hồ sơ cơ sở PCCC theo Nghị định 136/2020 & 50/2024, tích hợp bản đồ số GIS (PostGIS + Leaflet), quy trình lập & phê duyệt kế hoạch, kiểm tra thực địa Offline-First (24 tiêu chí) và xuất biên bản Mẫu PC10 kèm mã QR.",
-      "tags": "React, TypeScript, Spring Boot, PostGIS, Leaflet, Docker",
+      "summary": "Đồ án Học kỳ Doanh nghiệp (UTH × Gtel OTS · Nhóm G1.8 gồm 5 thành viên, mình giữ vai trò Team Leader). Hiện đang ở tuần 4/18: đã hoàn tất phân tích nghiệp vụ (URD), chốt Scope Baseline, đặc tả 27 Use Cases và thiết kế User Flow 13 màn hình cho bài toán quản lý cơ sở PCCC trước khi bước vào giai đoạn lập trình.",
+      "tags": "Team Lead, BA / URD, Wireframe, React · TS, Spring Boot · PostGIS",
       "link": "https://github.com/huytran2005",
       "weeks": [
         {
