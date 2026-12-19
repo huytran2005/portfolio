@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #000000;
+  --bg-panel: #0a0d14;
+  --bg-elevated: #111726;
+  --bg-scrim: rgba(0, 0, 0, 0.88);
+
+  --text-primary: #e6edf7;
+  --text-secondary: #9aa8c2;
+  --text-muted: #7b89a6;
+
+  --accent-cyan: #38bdf8;
+  --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.14);
+
+  --border-pixel: #243049;
+  --border-strong: #334366;
+  --border-active: #38bdf8;
+
+  --pixel-shadow-void: 4px 4px 0px #03050a;
+  --pixel-shadow-cyan: 4px 4px 0px rgba(56, 189, 248, 0.35);
+  --pixel-shadow-amber: 4px 4px 0px rgba(251, 191, 36, 0.35);
+}
+
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-cyan-accent: var(--accent-cyan);
+  --color-amber-accent: var(--accent-amber);
+  --color-pixel-border: var(--border-pixel);
+
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-pixel: var(--font-silkscreen), "Silkscreen", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #000000;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp retro pixel panels (0px border-radius, stepped shadow) */
+.pixel-box {
+  position: relative;
+  border: 2px solid var(--border-pixel);
+  border-radius: 0;
+  box-shadow: var(--pixel-shadow-void);
+}
+
+.pixel-box-strong {
+  border-color: var(--border-strong);
+}
+
+.pixel-box-cyan {
+  border-color: var(--accent-cyan);
+  box-shadow: var(--pixel-shadow-cyan);
+}
+
+.pixel-box-amber {
+  border-color: var(--accent-amber);
+  box-shadow: var(--pixel-shadow-amber);
+}
+
+.pixel-press {
+  transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.pixel-press:hover {
+  transform: translate(-2px, -2px);
+}
+
+.pixel-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* Nocturnal blueprint grid & subtle scanlines */
+.pixel-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.pixel-dither-strip {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.45) 1px, transparent 1px),
+    radial-gradient(rgba(251, 191, 36, 0.25) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.scanline-scrim {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(9, 12, 20, 0) 0px,
+    rgba(9, 12, 20, 0) 3px,
+    rgba(9, 12, 20, 0.28) 4px
+  );
+}
+
+@keyframes pixelBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pixelBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes pixelShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pixel-bob {
+  animation: pixelBob 1.8s steps(2, end) infinite;
+}
+
+.animate-pixel-blink {
+  animation: pixelBlink 1.2s steps(1, end) infinite;
+}
+
+.animate-pixel-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(14, 19, 32, 0.4) 20%,
+    rgba(56, 189, 248, 0.22) 45%,
+    rgba(14, 19, 32, 0.4) 70%
+  );
+  background-size: 220% 100%;
+  animation: pixelShimmer 1.3s linear infinite;
+}
+
+.animate-panel-enter {
+  animation: panelEnter 220ms steps(4, end) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pixel-bob,
+  .animate-pixel-blink,
+  .animate-pixel-shimmer,
+  .animate-panel-enter {
+    animation: none !important;
+  }
+
+  .pixel-press,
+  .pixel-press:hover,
+  .pixel-press:active {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Native View Transitions API (Tier 1 Route / View Transitions) */
+@keyframes vtFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vtFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 240ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Nocturnal Tech Icon: monochrome at rest -> luminous brand accent on hover */
+.tech-icon-glyph {
+  transition:
+    color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .tech-icon-glyph[data-brand-hover="true"],
+a:hover .tech-icon-glyph[data-brand-hover="true"],
+button:hover .tech-icon-glyph[data-brand-hover="true"] {
+  color: var(--tech-brand, #38bdf8);
+}
+
+.group:hover .tech-icon-glyph[data-scale-hover="true"],
+a:hover .tech-icon-glyph[data-scale-hover="true"],
+button:hover .tech-icon-glyph[data-scale-hover="true"] {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-icon-glyph {
+    transition: none;
+  }
+
+  .group:hover .tech-icon-glyph[data-scale-hover="true"],
+  a:hover .tech-icon-glyph[data-scale-hover="true"],
+  button:hover .tech-icon-glyph[data-scale-hover="true"] {
+    transform: none;
+  }
+}

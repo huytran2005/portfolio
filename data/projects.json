@@ -3,11 +3,23 @@
     {
       "id": "project-01",
       "num": "01",
-      "badge": "HKDN · TEAM LEAD · W4/18",
-      "title": "Fire Safety Facility Management System (G1.8)",
-      "summary": "Enterprise Semester Project (UTH × Gtel OTS · 5-member team G1.8, Team Leader). Currently at Week 4/18: completed business requirements (URD), Scope Baseline, 27 Use Cases, and 13-screen User Flow & Low-Fi Wireframes for fire safety facility inspection management ahead of implementation.",
-      "tags": "Team Lead, BA / URD, Wireframe, React · TS, Spring Boot · PostGIS",
-      "link": "https://github.com/huytran2005",
+      "badge": "HKDN G1.8 · PCCC & GIS",
+      "title": "SafeFire GIS",
+      "problem": "Fire safety inspection management & GIS digital mapping system — multi-platform monorepo across Backend, Web, Mobile & Docker infrastructure.",
+      "summary": "SafeFire GIS (HKDN G1.8): Fire safety inspection management and GIS digital mapping system. Monorepo built with Spring Boot 4.2.1 (Java 17, Spring Data JPA, Spring Security, Flyway, PostgreSQL + PostGIS), Next.js 16 (React 19, TypeScript, Tailwind CSS 4), Flutter (Dart), and Docker Compose (PostGIS 16-3.4, MinIO Object Storage).",
+      "status": "MONOREPO · IN PROGRESS",
+      "constructionState": "in-progress",
+      "progressPercent": 35,
+      "previewImage": "",
+      "tags": "Next.js 16 · React 19, TypeScript · Tailwind 4, Spring Boot 4.2.1 · Java 17, PostgreSQL · PostGIS · Flyway, Flutter (Dart), Docker · MinIO",
+      "link": "https://github.com/huytran2005/Safefire-gis",
+      "repoUrl": "https://github.com/huytran2005/Safefire-gis",
+      "highlights": [
+        "Spring Boot 4.2.1 · Java 17",
+        "Next.js 16 · React 19 · TW4",
+        "Flutter (Dart)",
+        "PostGIS · Flyway · MinIO · Docker"
+      ],
       "weeks": [
         {
           "week": "WEEK 01",

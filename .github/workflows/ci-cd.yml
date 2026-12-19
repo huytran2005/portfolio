@@ -18,29 +18,46 @@ concurrency:
 
 jobs:
   quality-and-security:
-    name: CI — Secret Scan & Static Checks
+    name: CI — Lint, Typecheck, Build & Security
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check required files exist
-        run: |
-          for f in index.html styles.css script.js data/projects.json; do
-            test -s "$f" || { echo "Missing or empty: $f"; exit 1; }
-          done
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
 
-      - name: Validate JavaScript syntax & JSON data
-        run: |
-          node --check script.js
-          python3 -m json.tool data/projects.json > /dev/null
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Validate HTML landmarks & local asset references
+      - name: Validate JSON data
+        run: python3 -m json.tool data/projects.json > /dev/null
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build static export for GitHub Pages
+        env:
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+        run: npm run build
+
+      - name: Validate exported HTML landmarks & alt attributes
         run: |
           python3 - <<'EOF'
           import re, pathlib, sys
 
-          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          html_path = pathlib.Path("out/index.html")
+          if not html_path.is_file():
+              print("Missing out/index.html")
+              sys.exit(1)
+
+          html = html_path.read_text(encoding="utf-8")
           for tag in ("<header", "<nav", "<main", "<footer"):
               if tag not in html:
                   print(f"Missing semantic landmark: {tag}")
@@ -51,22 +68,23 @@ jobs:
                   print(f"Image missing alt attribute: {m.group(0)}")
                   sys.exit(1)
 
-          for ref in ("styles.css", "script.js"):
-              if ref not in html:
-                  print(f"Missing asset reference in index.html: {ref}")
-                  sys.exit(1)
-
-          print("HTML landmarks, alt attributes, and asset references OK.")
+          print("Exported HTML landmarks and alt attributes OK.")
           EOF
 
       - name: Scan for leaked secrets or machine paths
         run: |
           if grep -rnE 'ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|C:\\\\Users\\\\' \
-            --exclude-dir=.git --exclude-dir=.github --exclude-dir=.agents .; then
+            --exclude-dir=.git --exclude-dir=.github --exclude-dir=.agents --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=out .; then
             echo "Potential secret or local machine path detected!"
             exit 1
           fi
           echo "No secrets or machine paths detected."
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
 
   deploy-pages:
     name: CD — Deploy to GitHub Pages
@@ -77,24 +95,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Stage static site bundle
-        run: |
-          mkdir -p _site
-          cp index.html styles.css script.js _site/
-          if [ -d data ]; then cp -r data _site/; fi
-          if [ -d images ]; then cp -r images _site/; fi
-          if [ -d files ]; then cp -r files _site/; fi
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -1,6 +1,6 @@
 media:
-  input: images
-  output: images
+  input: public/images
+  output: public/images
 
 content:
   - name: projects
@@ -30,6 +30,21 @@ content:
             label: Project Title
             type: string
             required: true
+          - name: problem
+            label: One-Line Problem Statement
+            type: string
+          - name: status
+            label: Current Status Label
+            type: string
+          - name: constructionState
+            label: Construction State (in-progress | completed)
+            type: string
+          - name: progressPercent
+            label: Progress Percent (0-100)
+            type: number
+          - name: previewImage
+            label: Project Preview Screenshot (optional)
+            type: image
           - name: summary
             label: Short Summary
             type: text
@@ -38,8 +53,18 @@ content:
             label: Tech Tags (comma-separated)
             type: string
           - name: link
-            label: GitHub / Demo URL
+            label: Primary URL (GitHub / Demo)
             type: string
+          - name: repoUrl
+            label: Repository URL (optional)
+            type: string
+          - name: demoUrl
+            label: Live Demo URL (optional)
+            type: string
+          - name: highlights
+            label: Verified Metric Highlights
+            type: string
+            list: true
           - name: weeks
             label: Weekly Progress & Challenges
             type: object

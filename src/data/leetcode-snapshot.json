@@ -1,0 +1,74 @@
+{
+  "username": "lmaolmao20052022",
+  "syncedAt": "2026-12-19T15:50:27.481Z",
+  "matchedUser": {
+    "username": "lmaolmao20052022",
+    "submitStatsGlobal": {
+      "acSubmissionNum": [
+        {
+          "difficulty": "All",
+          "count": 15
+        },
+        {
+          "difficulty": "Easy",
+          "count": 13
+        },
+        {
+          "difficulty": "Medium",
+          "count": 2
+        },
+        {
+          "difficulty": "Hard",
+          "count": 0
+        }
+      ]
+    },
+    "userCalendar": {
+      "streak": 4,
+      "totalActiveDays": 10,
+      "submissionCalendar": "{\"1790294400\": 6, \"1790380800\": 8, \"1791244800\": 1, \"1793404800\": 10, \"1797033600\": 4, \"1797120000\": 2, \"1797206400\": 4, \"1797292800\": 1, \"1797552000\": 23, \"1797638400\": 9}"
+    },
+    "languageProblemCount": [
+      {
+        "languageName": "Python",
+        "problemsSolved": 11
+      },
+      {
+        "languageName": "Kotlin",
+        "problemsSolved": 4
+      }
+    ]
+  },
+  "recentAcSubmissionList": [
+    {
+      "id": "2220366212",
+      "title": "Reverse Vowels of a String",
+      "titleSlug": "reverse-vowels-of-a-string",
+      "timestamp": "1797672206"
+    },
+    {
+      "id": "2220349822",
+      "title": "Can Place Flowers",
+      "titleSlug": "can-place-flowers",
+      "timestamp": "1797670584"
+    },
+    {
+      "id": "2220325274",
+      "title": "Kids With the Greatest Number of Candies",
+      "titleSlug": "kids-with-the-greatest-number-of-candies",
+      "timestamp": "1797667945"
+    },
+    {
+      "id": "2219952798",
+      "title": "Greatest Common Divisor of Strings",
+      "titleSlug": "greatest-common-divisor-of-strings",
+      "timestamp": "1797610907"
+    },
+    {
+      "id": "2219898305",
+      "title": "Merge Strings Alternately",
+      "titleSlug": "merge-strings-alternately",
+      "timestamp": "1797605734"
+    }
+  ]
+}

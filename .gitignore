@@ -18,8 +18,12 @@ secrets.*
 credentials.json
 
 # Build & Logs
+.next/
+out/
 dist/
 build/
 _site/
 coverage/
+next-env.d.ts
+*.tsbuildinfo
 *.log
