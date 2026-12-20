@@ -8,10 +8,8 @@ import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { EASE_OUT_EXPO, SPRING_SNAPPY } from "@/lib/motion";
 import { PixelBadge } from "@/components/primitives/PixelBadge";
 import { TechIcon } from "@/components/primitives/TechIcon";
-import {
-  BilingualChatBots,
-  WarehouseInspectorBot,
-} from "./StackCrateBots";
+import { LanguageDuelArena } from "@/components/primitives/LanguageDuelArena";
+import { WarehouseInspectorBot } from "./StackCrateBots";
 
 interface StackCrateGridProps {
   items: TechStackItem[];
@@ -163,9 +161,9 @@ export function StackCrateGrid({ items, projectTitles }: StackCrateGridProps) {
           </div>
         </div>
 
-        {/* Right: Grounded Bilingual Chatting Bots & Languages Card */}
+        {/* Right: Cyber-Pixel Energy Blade Duel Arena & Languages Card */}
         <div className="flex flex-col justify-between border border-[#243049] bg-[#0A0D14] p-5 sm:p-6 lg:col-span-4">
-          <BilingualChatBots hoveredLang={hoveredLang} isInView={isInView} />
+          <LanguageDuelArena hoveredLang={hoveredLang} isInView={isInView} />
 
           <div>
             <span className="mb-3 inline-block border border-[#243049] bg-[#111726] px-2.5 py-1 font-mono text-[10px] tracking-wider text-[#38BDF8] uppercase">
