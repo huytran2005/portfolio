@@ -277,47 +277,50 @@ function normalizeTelemetry(
 }
 
 /**
- * Server-side loader fetching live LeetCode GraphQL telemetry with 1h revalidate,
- * falling back gracefully to `src/data/leetcode-snapshot.json` if blocked/rate-limited.
+ * Build-time loader fetching LeetCode GraphQL telemetry during `next build`
+ * (`output: "export"`), falling back gracefully to `src/data/leetcode-snapshot.json`
+ * if blocked or rate-limited.
  */
 export async function loadLeetCodeTelemetry(): Promise<LeetCodeTelemetry> {
   const username = process.env.LEETCODE_USERNAME || DEFAULT_USERNAME;
   const profileUrl = `https://leetcode.com/u/${username}/`;
 
-  // 1. Attempt live GraphQL fetch
-  try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Referer: profileUrl,
-        "User-Agent": "Mozilla/5.0 (compatible; PortfolioTelemetry/1.0)",
-      },
-      body: JSON.stringify({
-        query: LEETCODE_QUERY,
-        variables: { username, limit: 5 },
-      }),
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(5000),
-    });
+  // 1. Attempt build-time GraphQL fetch (up to 2 attempts for CI resilience)
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Origin: "https://leetcode.com",
+          Referer: profileUrl,
+          "User-Agent": "Mozilla/5.0 (compatible; PortfolioTelemetry/1.0)",
+        },
+        body: JSON.stringify({
+          query: LEETCODE_QUERY,
+          variables: { username, limit: 5 },
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
 
-    if (res.ok) {
-      const json = (await res.json()) as {
-        data?: RawPayload;
-        errors?: unknown;
-      };
-      if (json.data?.matchedUser) {
-        const normalized = normalizeTelemetry(
-          json.data,
-          username,
-          "LIVE",
-          new Date().toISOString()
-        );
-        if (normalized) return normalized;
+      if (res.ok) {
+        const json = (await res.json()) as {
+          data?: RawPayload;
+          errors?: unknown;
+        };
+        if (json.data?.matchedUser) {
+          const normalized = normalizeTelemetry(
+            json.data,
+            username,
+            "LIVE",
+            new Date().toISOString()
+          );
+          if (normalized) return normalized;
+        }
       }
+    } catch {
+      // Network timeout, offline build, or LeetCode rate-limit -> retry or fall back
     }
-  } catch {
-    // Network timeout, offline build, or LeetCode rate-limit -> use snapshot fallback
   }
 
   // 2. Graceful fallback to local snapshot synced via `scripts/sync-leetcode.mjs`

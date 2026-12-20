@@ -1,13 +1,13 @@
 {
   "username": "lmaolmao20052022",
-  "syncedAt": "2026-12-19T15:50:27.481Z",
+  "syncedAt": "2026-12-20T02:55:10.050Z",
   "matchedUser": {
     "username": "lmaolmao20052022",
     "submitStatsGlobal": {
       "acSubmissionNum": [
         {
           "difficulty": "All",
-          "count": 15
+          "count": 16
         },
         {
           "difficulty": "Easy",
@@ -15,7 +15,7 @@
         },
         {
           "difficulty": "Medium",
-          "count": 2
+          "count": 3
         },
         {
           "difficulty": "Hard",
@@ -25,13 +25,13 @@
     },
     "userCalendar": {
       "streak": 4,
-      "totalActiveDays": 10,
-      "submissionCalendar": "{\"1790294400\": 6, \"1790380800\": 8, \"1791244800\": 1, \"1793404800\": 10, \"1797033600\": 4, \"1797120000\": 2, \"1797206400\": 4, \"1797292800\": 1, \"1797552000\": 23, \"1797638400\": 9}"
+      "totalActiveDays": 11,
+      "submissionCalendar": "{\"1790294400\": 6, \"1790380800\": 8, \"1791244800\": 1, \"1793404800\": 10, \"1797033600\": 4, \"1797120000\": 2, \"1797206400\": 4, \"1797292800\": 1, \"1797552000\": 23, \"1797638400\": 9, \"1797724800\": 1}"
     },
     "languageProblemCount": [
       {
         "languageName": "Python",
-        "problemsSolved": 11
+        "problemsSolved": 12
       },
       {
         "languageName": "Kotlin",
@@ -40,6 +40,12 @@
     ]
   },
   "recentAcSubmissionList": [
+    {
+      "id": "2220865120",
+      "title": "Reverse Words in a String",
+      "titleSlug": "reverse-words-in-a-string",
+      "timestamp": "1797734847"
+    },
     {
       "id": "2220366212",
       "title": "Reverse Vowels of a String",
@@ -63,12 +69,6 @@
       "title": "Greatest Common Divisor of Strings",
       "titleSlug": "greatest-common-divisor-of-strings",
       "timestamp": "1797610907"
-    },
-    {
-      "id": "2219898305",
-      "title": "Merge Strings Alternately",
-      "titleSlug": "merge-strings-alternately",
-      "timestamp": "1797605734"
     }
   ]
 }

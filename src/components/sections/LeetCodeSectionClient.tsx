@@ -21,6 +21,17 @@ const HEATMAP_COLORS: Record<HeatmapCell["level"], string> = {
   4: "bg-[#F59E0B] border-[#FBBF24]",
 };
 
+function formatSyncedIct(iso: string): string {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return "";
+  const ict = new Date(ms + 7 * 3600 * 1000);
+  const dd = String(ict.getUTCDate()).padStart(2, "0");
+  const mm = String(ict.getUTCMonth() + 1).padStart(2, "0");
+  const hh = String(ict.getUTCHours()).padStart(2, "0");
+  const min = String(ict.getUTCMinutes()).padStart(2, "0");
+  return `${dd}/${mm} ${hh}:${min}`;
+}
+
 function formatRelativeTime(unixSec: number, nowSec: number, isVi: boolean): string {
   const diff = Math.max(0, nowSec - unixSec);
   if (diff < 60) return isVi ? "vừa xong" : "just now";
@@ -89,11 +100,7 @@ export function LeetCodeSectionClient({ data }: LeetCodeSectionClientProps) {
   const medPct = totalSolved > 0 ? (data.solved.medium / totalSolved) * 100 : 0;
   const hardPct = totalSolved > 0 ? (data.solved.hard / totalSolved) * 100 : 0;
 
-  const syncedDateStr = data.syncedAt
-    ? new Date(data.syncedAt).toLocaleDateString("en-GB", {
-        timeZone: "Asia/Ho_Chi_Minh",
-      })
-    : "";
+  const syncedLabel = data.syncedAt ? formatSyncedIct(data.syncedAt) : "";
 
   return (
     <section
@@ -109,11 +116,13 @@ export function LeetCodeSectionClient({ data }: LeetCodeSectionClientProps) {
               <div className="mb-3 flex flex-wrap items-center gap-2.5">
                 <PixelBadge tone="cyan">04 / CONSISTENCY &amp; DSA</PixelBadge>
                 {data.source === "LIVE" && (
-                  <PixelBadge tone="solid-cyan">LIVE</PixelBadge>
+                  <PixelBadge tone="solid-cyan">
+                    {syncedLabel ? `SYNCED · ${syncedLabel} UTC+7` : "SYNCED"}
+                  </PixelBadge>
                 )}
                 {data.source === "SNAPSHOT" && (
                   <PixelBadge tone="slate">
-                    SNAPSHOT · {syncedDateStr}
+                    {syncedLabel ? `SNAPSHOT · ${syncedLabel} UTC+7` : "SNAPSHOT"}
                   </PixelBadge>
                 )}
               </div>
