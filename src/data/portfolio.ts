@@ -72,10 +72,10 @@ export const METRICS: MetricItem[] = [
   {
     id: "active-proj",
     code: "STAT_02",
-    count: 1,
+    count: 2,
     suffix: "",
-    label: "Featured Team Project",
-    sub: "SafeFire GIS · HKDN G1.8 · Team Lead",
+    label: "Active Projects",
+    sub: "SafeFire GIS (Team Lead) · Finora (Android)",
   },
   {
     id: "ui-screens",
@@ -109,6 +109,7 @@ export type TechIconId =
   | "postgis"
   | "flyway"
   | "flutter"
+  | "kotlin"
   | "docker"
   | "minio"
   | "git"
@@ -249,12 +250,20 @@ export const TECH_STACK: TechStackItem[] = [
     code: "CRATE_16",
     name: "Git & GitHub",
     category: "Git Flow & CI",
-    usageContext: "Git Flow (main/develop/feature) & Conventional Commits",
-    usedInProjectIds: ["project-01"],
+    usageContext: "Git Flow & Conventional Commits in Safefire-gis & Finora",
+    usedInProjectIds: ["project-01", "project-02"],
+  },
+  {
+    id: "kotlin",
+    code: "CRATE_17",
+    name: "Kotlin",
+    category: "Android Mobile",
+    usageContext: "Kotlin + Jetpack Compose + Material 3 in Finora",
+    usedInProjectIds: ["project-02"],
   },
   {
     id: "figma",
-    code: "CRATE_17",
+    code: "CRATE_18",
     name: "Figma",
     category: "Wireframe & UI",
     usageContext: "User Flow & Low-Fi Wireframe design",

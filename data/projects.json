@@ -93,6 +93,61 @@
           ]
         }
       ]
+    },
+    {
+      "id": "project-02",
+      "num": "02",
+      "badge": "ANDROID · PERSONAL FINANCE",
+      "title": "Finora",
+      "problem": "Personal expense & monthly budget tracking Android app built with Kotlin, Jetpack Compose, and Offline-First Cloud Firestore.",
+      "summary": "Finora is a personal finance Android application built with Kotlin, Jetpack Compose, Material 3, Firebase Auth, and Cloud Firestore. Designed with uid-scoped Security Rules, atomic WriteBatch wallet updates, 80%/100% monthly budget alerts, and RFC 4180 UTF-8 BOM CSV export.",
+      "status": "ANDROID · MVVM SCAFFOLDED",
+      "constructionState": "in-progress",
+      "progressPercent": 30,
+      "previewImage": "",
+      "tags": "Kotlin, Jetpack Compose · Material 3, Firebase Auth · Firestore, Offline-First · WriteBatch, Android · Gradle, Git · GitHub",
+      "link": "https://github.com/huytran2005/Finora",
+      "repoUrl": "https://github.com/huytran2005/Finora",
+      "highlights": [
+        "Kotlin · Jetpack Compose · MVVM",
+        "Firebase Auth · Firestore",
+        "SRS · 6 Use Cases · ERD v1.2",
+        "Offline-First · WriteBatch"
+      ],
+      "weeks": [
+        {
+          "week": "WEEK 01",
+          "date": "2026-12-26",
+          "work": "Authored initial SRS (SRS-001 v1.1) and Use Case Specification (UCS-001 v1.1) covering 6 core use cases: Auth, Income/Expense Recording, Edit/Delete Transaction, Wallets & Categories, Monthly Budgets (80%/100% alerts), and Charts + CSV Export.",
+          "challenges": "Scoped the MVP strictly for individual personal finance on Firebase Spark Plan—deferring Open Banking, multi-user ledger sharing, and loan tracking to Phase 2+ while designing Firestore subcollections under users/{uid}.",
+          "image": "",
+          "files": []
+        },
+        {
+          "week": "WEEK 02",
+          "date": "2026-12-31",
+          "work": "Standardized SRS & Use Case specs to v1.2 (Scope Matrix, ACT-00..03, IPO FRs, EC-01..06, BR-001..010, NFR-001..009), designed the 5-entity Firestore ERD (ERD-001 v1.2), and scaffolded the 3-layer MVVM + Repository package structure (core/*, data/*, feature/*).",
+          "challenges": "Prevented balance drift and duplicate writes on unstable mobile networks by specifying client-generated txId, atomic WriteBatch updates across wallet switches, and local-timezone monthKey calculation.",
+          "image": "",
+          "files": [
+            {
+              "name": "Software Requirements Specification (SRS-001 v1.2)",
+              "url": "files/finora/SRS_Finora.pdf",
+              "type": "PDF"
+            },
+            {
+              "name": "Use Case Specification & UML Diagrams (UCS-001 v1.2)",
+              "url": "files/finora/UseCase_Finora.pdf",
+              "type": "PDF"
+            },
+            {
+              "name": "Firestore ERD & Data Dictionary (ERD-001 v1.2)",
+              "url": "files/finora/ERD_Finora.pdf",
+              "type": "PDF"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

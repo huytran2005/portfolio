@@ -34,6 +34,76 @@ const SPARK_COLORS = ["#FACC15", "#F59E0B", "#FFFFFF", "#38BDF8"] as const;
  * when `project.previewImage` is not yet provided.
  */
 function ProjectUiMockup({ project }: { project: ProjectRecord }) {
+  if (project.id === "project-02" || project.title.toLowerCase() === "finora") {
+    return (
+      <div className="flex h-full w-full flex-col bg-[#0B1120] p-2.5 font-mono text-[9px] text-[#E6EDF7]">
+        {/* Mini App Topbar */}
+        <div className="mb-2 flex items-center justify-between border-b border-[#243049] pb-1.5">
+          <div className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 bg-[#38BDF8]" />
+            <span className="font-bold tracking-wider text-[#E6EDF7]">
+              FINORA // ANDROID APP
+            </span>
+          </div>
+          <span className="bg-[#1E2942] px-1.5 py-0.5 text-[8px] text-[#FBBF24]">
+            MVVM · COMPOSE
+          </span>
+        </div>
+
+        {/* Main Split: Kotlin/Compose App Layers & Firestore ERD */}
+        <div className="grid flex-1 grid-cols-12 gap-2">
+          <div className="col-span-6 flex flex-col justify-between border border-[#243049] bg-[#090C14] p-2">
+            <div>
+              <div className="mb-1.5 text-[8px] font-semibold text-[#FBBF24]">
+                ARCHITECTURE
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between bg-[#141B2D] px-1.5 py-1">
+                  <span className="text-[#9AA8C2]">ui/</span>
+                  <span className="text-[#38BDF8]">Compose M3</span>
+                </div>
+                <div className="flex items-center justify-between bg-[#141B2D] px-1.5 py-1">
+                  <span className="text-[#9AA8C2]">data/</span>
+                  <span className="text-[#38BDF8]">WriteBatch</span>
+                </div>
+                <div className="flex items-center justify-between bg-[#141B2D] px-1.5 py-1">
+                  <span className="text-[#9AA8C2]">auth/</span>
+                  <span className="text-[#FBBF24]">Firebase</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2 border-t border-[#243049] pt-1 text-[8px] text-[#7B89A6]">
+              {project.weeksLogged}W LOG · KOTLIN
+            </div>
+          </div>
+
+          <div className="pixel-grid-overlay relative col-span-6 overflow-hidden border border-[#243049] bg-[#090C14] p-2">
+            <div className="text-[8px] text-[#7B89A6]">FIRESTORE ERD</div>
+            <svg
+              viewBox="0 0 120 74"
+              className="mt-1 h-full w-full"
+              aria-hidden="true"
+            >
+              <rect x="38" y="4" width="44" height="14" fill="#141B2D" stroke="#38BDF8" strokeWidth="1.2" />
+              <text x="60" y="13" fill="#E6EDF7" fontSize="6.5" fontFamily="monospace" textAnchor="middle">USER</text>
+              <path d="M60 18 L60 28 M20 28 L100 28 M20 28 L20 36 M60 28 L60 36 M100 28 L100 36" stroke="#38BDF8" strokeWidth="1.2" fill="none" />
+              <rect x="4" y="36" width="32" height="14" fill="#141B2D" stroke="#FBBF24" strokeWidth="1.2" />
+              <text x="20" y="45" fill="#FBBF24" fontSize="5.8" fontFamily="monospace" textAnchor="middle">WALLET</text>
+              <rect x="42" y="36" width="36" height="14" fill="#141B2D" stroke="#38BDF8" strokeWidth="1.2" />
+              <text x="60" y="45" fill="#38BDF8" fontSize="5.8" fontFamily="monospace" textAnchor="middle">TX_LOG</text>
+              <rect x="84" y="36" width="32" height="14" fill="#141B2D" stroke="#FBBF24" strokeWidth="1.2" />
+              <text x="100" y="45" fill="#FBBF24" fontSize="5.8" fontFamily="monospace" textAnchor="middle">BUDGET</text>
+              <text x="8" y="64" fill="#9AA8C2" fontSize="6.5" fontFamily="monospace">
+                5 ENTITIES · 6 UC
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full w-full flex-col bg-[#0B1120] p-2.5 font-mono text-[9px] text-[#E6EDF7]">
       {/* Mini App Topbar */}

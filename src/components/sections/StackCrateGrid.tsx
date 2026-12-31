@@ -41,7 +41,7 @@ const SHELF_GROUPS = [
     key: "workflow",
     en: "MOBILE & INFRA",
     vi: "MOBILE & HẠ TẦNG",
-    ids: ["flutter", "docker", "minio", "git", "figma"],
+    ids: ["flutter", "kotlin", "docker", "minio", "git", "figma"],
   },
 ] as const;
 
